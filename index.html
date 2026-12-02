@@ -1,0 +1,1568 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Las Potestades Invisibles</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Frank+Ruhl+Libre:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: un códice nocturno. Columna de lectura central (~68ch), bandas a ancho completo para animaciones, índice fijo arriba. Tema oscuro único, deliberado. */
+:root{
+  --ink:#0c0b09; --ink-2:#14120e; --ink-3:#1d1a14;
+  --vellum:#e8e0cc; --vellum-dim:#b3aa96; --ash:#857d6e;
+  --gold:#c9a24a; --gold-hi:#ecca76; --earth:#8a6440;
+  --line:rgba(201,162,74,.22); --line-soft:rgba(232,224,204,.09);
+  --av:#c08f3e; --lu:#b0506a; --ma:#958dc4;
+  --t-hist:#d8cdb2; --t-trad:#d9b25a; --t-herm:#a497d4; --t-psi:#76b0aa; --t-ped:#cf8a58;
+  --f-disp:"Cormorant", "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --f-body:"Alegreya", Georgia, "Times New Roman", serif;
+  --f-heb:"Frank Ruhl Libre", "David", "Times New Roman", serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, Consolas, monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--ink);color:var(--vellum);font-family:var(--f-body);font-size:1.075rem;line-height:1.65;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--ink)}
+a{color:var(--gold-hi);text-decoration-color:rgba(236,202,118,.4);text-underline-offset:3px}
+a:hover{text-decoration-color:var(--gold-hi)}
+:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px;border-radius:2px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.read{max-width:70ch}
+h1,h2,h3,h4{font-family:var(--f-disp);font-weight:500;text-wrap:balance;line-height:1.12;margin:0;color:var(--vellum)}
+h2{font-size:clamp(2rem,4.6vw,3.3rem);letter-spacing:.005em}
+h3{font-size:clamp(1.45rem,2.6vw,1.95rem);margin-top:2.4rem;margin-bottom:.6rem}
+h4{font-size:1.25rem;font-weight:600;margin-top:1.6rem;margin-bottom:.35rem;color:var(--gold-hi)}
+p{margin:.7rem 0}
+.eyebrow{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.lede{font-family:var(--f-disp);font-size:clamp(1.25rem,2.2vw,1.55rem);line-height:1.45;color:var(--vellum);font-style:italic}
+.muted{color:var(--vellum-dim)}
+.small{font-size:.9rem}
+.heb{font-family:var(--f-heb);direction:rtl;unicode-bidi:isolate}
+em{color:var(--vellum)}
+strong{font-weight:700;color:var(--vellum)}
+hr.orn{border:0;height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);margin:3rem 0}
+
+/* Hero */
+.hero{position:relative;margin-top:calc(-1 * env(safe-area-inset-top,0px));overflow:hidden;border-bottom:1px solid var(--line)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero .wrap{position:relative;padding-top:calc(env(safe-area-inset-top,0px) + 4.5rem);padding-bottom:4rem}
+.hero h1{font-size:clamp(3rem,10vw,7.2rem);font-weight:400;letter-spacing:.04em;line-height:.95;text-transform:uppercase}
+.hero h1 span{display:block;font-style:italic;text-transform:none;letter-spacing:.01em;color:var(--gold-hi);font-size:.42em;margin-top:.5rem}
+.hero .strap{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.24em;color:var(--gold);margin-top:1.6rem}
+.hero .lede{max-width:46ch;margin-top:1.4rem}
+.hero .meta{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;margin-top:2rem;font-family:var(--f-mono);font-size:.75rem;color:var(--vellum-dim);letter-spacing:.06em}
+
+/* Nav */
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:rgba(12,11,9,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:.25rem;overflow-x:auto;scrollbar-width:none;padding-block:.5rem}
+nav.toc .wrap::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.08em;color:var(--vellum-dim);text-decoration:none;padding:.45rem .65rem;border-radius:3px;white-space:nowrap}
+nav.toc a:hover{color:var(--gold-hi);background:var(--ink-3)}
+
+section.part{padding-block:5rem 2rem;border-bottom:1px solid var(--line-soft)}
+.part-head{display:grid;grid-template-columns:auto 1fr;gap:.5rem 1.4rem;align-items:end;margin-bottom:2rem}
+.part-num{font-family:var(--f-disp);font-size:clamp(3.5rem,8vw,6rem);line-height:.8;color:transparent;-webkit-text-stroke:1px var(--gold);font-weight:400}
+@media (max-width:560px){.part-head{grid-template-columns:1fr}}
+
+/* Tags */
+.t{display:inline-block;font-family:var(--f-mono);font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;padding:.08rem .42rem;border:1px solid currentColor;border-radius:2px;vertical-align:.12em;white-space:nowrap;line-height:1.5}
+.t.hist{color:var(--t-hist)} .t.trad{color:var(--t-trad)} .t.herm{color:var(--t-herm)} .t.psi{color:var(--t-psi)} .t.ped{color:var(--t-ped)}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-top:1.4rem}
+.legend div{border-top:1px solid var(--line);padding-top:.7rem;font-size:.93rem;color:var(--vellum-dim)}
+.legend .t{margin-bottom:.4rem}
+
+/* Tables */
+.tbl{overflow-x:auto;margin:1.2rem 0;border:1px solid var(--line-soft);border-radius:4px}
+table{border-collapse:collapse;width:100%;font-size:.93rem;min-width:620px}
+th,td{text-align:left;vertical-align:top;padding:.65rem .8rem;border-bottom:1px solid var(--line-soft)}
+th{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:500;background:var(--ink-2)}
+tr:last-child td{border-bottom:0}
+td:first-child{color:var(--vellum);font-weight:500}
+td{color:var(--vellum-dim)}
+
+/* Callout */
+.note{border-left:2px solid var(--gold);padding:.4rem 0 .4rem 1.1rem;margin:1.4rem 0;color:var(--vellum-dim);font-size:.96rem}
+.note b{color:var(--gold-hi);font-weight:500;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;display:block;margin-bottom:.2rem}
+.warn{border:1px solid rgba(207,138,88,.45);background:rgba(207,138,88,.06);border-radius:4px;padding:1rem 1.2rem;margin:1.4rem 0;font-size:.95rem;color:var(--vellum-dim)}
+.warn strong{color:var(--t-ped)}
+blockquote{margin:1.4rem 0;padding:0 0 0 1.2rem;border-left:1px solid var(--line);font-family:var(--f-disp);font-size:1.3rem;font-style:italic;line-height:1.45;color:var(--vellum)}
+blockquote cite{display:block;font-family:var(--f-mono);font-style:normal;font-size:.7rem;letter-spacing:.08em;color:var(--ash);margin-top:.5rem}
+
+/* Grid of definitions */
+.defs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.4rem 2rem;margin-top:1.4rem}
+.defs>div{min-width:0;border-top:1px solid var(--line);padding-top:.9rem}
+.defs h4{margin-top:0}
+.defs p{font-size:.95rem;color:var(--vellum-dim);margin:.35rem 0}
+
+/* Stage / canvases */
+.stage{background:var(--ink-2);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:1.6rem 0}
+.stage canvas{display:block;width:100%;max-width:100%}
+.stage .bar{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;padding:.8rem 1rem;border-top:1px solid var(--line);background:var(--ink)}
+.stage .bar label{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.08em;color:var(--vellum-dim);display:flex;align-items:center;gap:.5rem}
+.stage .cap{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.06em;color:var(--ash);padding:.6rem 1rem;border-top:1px solid var(--line-soft)}
+input[type=range]{accent-color:var(--gold);width:130px}
+.btn{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.08em;color:var(--vellum);background:transparent;border:1px solid var(--line);padding:.5rem .8rem;border-radius:3px;cursor:pointer}
+.btn:hover{border-color:var(--gold);color:var(--gold-hi)}
+.btn[aria-pressed=true],.btn.on{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.seg{display:flex;flex-wrap:wrap;gap:.35rem}
+
+/* Potestad tabs */
+.ptabs{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin:2rem 0 0}
+.ptab{text-align:left;background:var(--ink-2);border:1px solid var(--line-soft);border-radius:5px;padding:1rem 1.1rem;cursor:pointer;color:var(--vellum);font-family:var(--f-body)}
+.ptab .n{font-family:var(--f-disp);font-size:1.7rem;display:block;line-height:1.1}
+.ptab .s{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.08em;color:var(--vellum-dim)}
+.ptab[aria-selected=true]{border-color:var(--pc);box-shadow:inset 0 -3px 0 var(--pc)}
+.ptab[aria-selected=true] .n{color:var(--pc)}
+@media (max-width:620px){.ptabs{grid-template-columns:1fr}}
+.ppanel{--pc:var(--gold)}
+.lvl{display:grid;grid-template-columns:150px 1fr;gap:1rem 2rem;padding:2rem 0;border-top:1px solid var(--line-soft)}
+.lvl>div{min-width:0}
+.lvl .lnum{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.14em;color:var(--pc);text-transform:uppercase}
+.lvl .lname{font-family:var(--f-disp);font-size:1.6rem;line-height:1.1;margin-top:.3rem}
+@media (max-width:760px){.lvl{grid-template-columns:1fr}}
+
+/* Genealogy */
+.gene{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem;margin:1rem 0}
+.branch{border:1px solid var(--line-soft);border-radius:5px;padding:1rem;min-width:0;background:var(--ink-2)}
+.branch h5{margin:0 0 .5rem;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--pc);font-weight:500}
+.branch ul{margin:0;padding:0;list-style:none;display:grid;gap:.6rem}
+.branch li{font-size:.9rem;color:var(--vellum-dim);line-height:1.45}
+.branch li b{color:var(--vellum);font-weight:700;display:block}
+.chain{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.08em;color:var(--vellum-dim);margin:1rem 0;display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.chain span{border:1px solid var(--line);padding:.25rem .55rem;border-radius:2px;color:var(--vellum)}
+
+/* Tree of life */
+.tree-wrap{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:2rem;align-items:start;margin-top:1.4rem}
+@media (max-width:820px){.tree-wrap{grid-template-columns:1fr}}
+.tree-svg{background:var(--ink-2);border:1px solid var(--line);border-radius:6px;padding:.5rem}
+.tree-svg svg{display:block;width:100%;height:auto}
+.tree-svg .node{cursor:pointer}
+.tree-svg .node:focus{outline:none}
+.tree-svg .node:focus circle.ring{stroke:var(--gold-hi);stroke-width:2.5}
+.sinfo{border-top:1px solid var(--line);padding-top:1rem;min-width:0}
+.sinfo .heb{font-size:2.6rem;color:var(--gold-hi);display:block;text-align:left;direction:rtl;line-height:1}
+.sinfo h3{margin-top:.4rem}
+.sinfo dl{margin:1rem 0 0;display:grid;gap:.9rem}
+.sinfo dt{font-size:.8rem}
+.sinfo dd{margin:.25rem 0 0;color:var(--vellum-dim);font-size:.96rem}
+
+/* Storyboard */
+.ep{margin-top:3rem}
+.ep-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.2rem;border-bottom:1px solid var(--line);padding-bottom:.6rem}
+.ep-head h3{margin:0}
+.ep-head .dur{font-family:var(--f-mono);font-size:.72rem;color:var(--gold);letter-spacing:.1em}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.1rem;margin-top:1.2rem}
+.frame{background:var(--ink-2);border:1px solid var(--line-soft);border-radius:5px;overflow:hidden;min-width:0;display:flex;flex-direction:column}
+.frame .shot{aspect-ratio:16/9;max-width:100%;position:relative;background:radial-gradient(ellipse at 50% 60%,var(--ink-3),var(--ink));border-bottom:1px solid var(--line-soft)}
+.frame .shot canvas{width:100%;height:100%;display:block}
+.frame .shot .tc{position:absolute;left:.5rem;top:.4rem;font-family:var(--f-mono);font-size:.62rem;color:var(--gold);letter-spacing:.08em}
+.frame .body{padding:.8rem .9rem 1rem;display:grid;gap:.45rem}
+.frame .ttl{font-family:var(--f-disp);font-size:1.18rem;line-height:1.2;color:var(--vellum)}
+.frame .row{font-size:.84rem;color:var(--vellum-dim);line-height:1.45}
+.frame .row b{font-family:var(--f-mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:500;display:block}
+.frame .vo{font-family:var(--f-disp);font-style:italic;font-size:1.02rem;color:var(--vellum);line-height:1.4}
+
+/* Script */
+.script{background:var(--ink-2);border:1px solid var(--line-soft);border-radius:5px;padding:1.6rem clamp(1rem,4vw,2.4rem);margin:1.4rem 0}
+.script .dir{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.06em;color:var(--gold);margin:1.2rem 0 .3rem;text-transform:uppercase}
+.script .dir:first-child{margin-top:0}
+.script .vo{font-family:var(--f-disp);font-size:1.22rem;line-height:1.55;color:var(--vellum);margin:.3rem 0}
+.script .dlg{display:grid;grid-template-columns:7.5rem 1fr;gap:.2rem 1rem;margin:.35rem 0;font-size:1rem}
+.script .dlg .who{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-hi);padding-top:.25rem}
+.script .dlg .line{color:var(--vellum)}
+.script .dlg .line i{color:var(--vellum-dim)}
+@media (max-width:520px){.script .dlg{grid-template-columns:1fr}}
+.script .sup{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.06em;color:var(--vellum-dim);border:1px dashed var(--line);padding:.4rem .7rem;margin:.5rem 0;border-radius:3px}
+.script .sup::before{content:"EN PANTALLA · ";color:var(--gold)}
+.blk{display:flex;flex-wrap:wrap;align-items:baseline;gap:.3rem 1rem;margin:3rem 0 .6rem;border-bottom:1px solid var(--line);padding-bottom:.5rem}
+.blk h3{margin:0}
+.blk .tc{font-family:var(--f-mono);font-size:.74rem;color:var(--gold);letter-spacing:.1em}
+.cast{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin:1.2rem 0}
+.cast>div{border-top:1px solid var(--line);padding-top:.6rem;font-size:.92rem;color:var(--vellum-dim);min-width:0}
+.cast b{display:block;color:var(--vellum);font-family:var(--f-disp);font-size:1.15rem;font-weight:500}
+
+/* Exercises */
+.ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.2rem;margin-top:1.4rem}
+.excard{border:1px solid var(--line);border-radius:5px;padding:1.3rem;background:var(--ink-2);min-width:0;border-top:3px solid var(--pc)}
+.excard h4{margin-top:0;color:var(--pc)}
+.excard ol,.excard ul{padding-left:1.2rem;margin:.5rem 0;color:var(--vellum-dim);font-size:.94rem}
+.excard li{margin:.3rem 0}
+.qs{columns:2 300px;column-gap:2.4rem;margin:1rem 0;padding-left:1.2rem;color:var(--vellum-dim)}
+.qs li{break-inside:avoid;margin:.35rem 0}
+
+/* Biblio */
+.bib{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1rem 2.6rem}
+.bib>div{min-width:0}
+.bib ul{list-style:none;padding:0;margin:.4rem 0 1.4rem;font-size:.9rem;color:var(--vellum-dim)}
+.bib li{padding:.4rem 0;border-bottom:1px solid var(--line-soft);line-height:1.45}
+.bib li i{color:var(--vellum)}
+
+footer{padding-block:4rem 5rem;color:var(--ash);font-size:.9rem}
+</style>
+
+<header class="hero" id="inicio">
+  <canvas id="heroCv" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="eyebrow">Gratitudine · Documental de conocimiento oculto y transformación</div>
+    <h1>Las Potestades Invisibles<span>egregores, arquetipos, jerarquías, sombra y transformación</span></h1>
+    <p class="lede">Una investigación sobre las fuerzas que condicionan la conciencia, el deseo y la voluntad: cómo se representan, cómo se alimentan, cómo se reproducen en la conducta y cómo pueden transformarse.</p>
+    <div class="strap">AVARICIA · LUJURIA · MANIPULACIÓN</div>
+    <div class="meta"><span>5 episodios · ~160 min</span><span>Investigación · Guion · Storyboard · Animáticas</span><span>Biblia de producción v1 · nov. 2026</span></div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Índice">
+  <div class="wrap">
+    <a href="#metodo">Método</a><a href="#p1">I · Naturaleza</a><a href="#p2">II · Egregor</a><a href="#p3">III–IV · Las tres potestades</a><a href="#p5">V · Cábala</a><a href="#p6">VI · Psique y psicomagia</a><a href="#p7">VII · Guion y storyboard</a><a href="#ep1">Guion Ep. 1</a><a href="#p8">VIII · Soberanía</a><a href="#ejercicios">Ejercicios</a><a href="#fuentes">Fuentes</a>
+  </div>
+</nav>
+
+<main>
+<!-- ================= MÉTODO ================= -->
+<section class="part" id="metodo">
+  <div class="wrap">
+    <div class="part-head"><div class="part-num">0</div><div><div class="eyebrow">Antes de empezar</div><h2>Cómo leer este documental</h2></div></div>
+    <div class="read">
+      <p class="lede">El documental no enseña a temer a las potestades. Enseña a estudiar sus símbolos, comprender sus mecanismos y desarrollar discernimiento para no quedar sometidos a ellos.</p>
+      <p>Cada afirmación lleva una etiqueta que dice de qué tipo de conocimiento se trata. Una tradición puede afirmar algo como verdad espiritual; un historiador puede documentar que un texto lo dice; un psicólogo puede proponer un mecanismo; y nosotros podemos construir un modelo para enseñar. Son cuatro cosas distintas y el documental nunca las mezcla sin decirlo.</p>
+    </div>
+    <div class="legend">
+      <div><span class="t hist">Histórico</span><br>Hecho documentado: qué dice un texto, cuándo se escribió, quién lo difundió.</div>
+      <div><span class="t trad">Tradición</span><br>Creencia o enseñanza dentro de una tradición concreta (se indica cuál).</div>
+      <div><span class="t herm">Hermético</span><br>Sistemas occidentales posteriores: Cábala cristiana, Golden Dawn, Crowley, ocultismo de los siglos XIX–XX.</div>
+      <div><span class="t psi">Psicología / ciencia</span><br>Hipótesis o hallazgo de la psicología o la neurociencia, con su grado de evidencia.</div>
+      <div><span class="t ped">Modelo pedagógico</span><br>Construcción propia de este documental para ordenar ideas. No es tradición.</div>
+    </div>
+
+    <h3>Las siete capas de la investigación</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Capa</th><th>Pregunta central</th><th>Fuentes principales</th><th>Dónde aparece</th></tr></thead>
+      <tbody>
+        <tr><td>Esotérica</td><td>¿Qué es la fuerza y cómo se representa?</td><td>Hermetismo, ocultismo francés, teosofía</td><td>Partes I–II, Nivel 1–2</td></tr>
+        <tr><td>Cabalística</td><td>¿Dónde se ubica su desequilibrio en el Árbol de la Vida?</td><td>Zohar, Luria, Tania, Ashlag; Golden Dawn (separada)</td><td>Nivel 6, Parte V</td></tr>
+        <tr><td>Demonológica</td><td>¿Qué entidades se le han asociado históricamente?</td><td>Tobías, Talmud, Binsfeld, grimorios</td><td>Nivel 1</td></tr>
+        <tr><td>Energética</td><td>¿Cómo se representa su campo de influencia?</td><td>Teoría del egregor; modelo simbólico</td><td>Nivel 3, Animación 1</td></tr>
+        <tr><td>Psicológica</td><td>¿Qué mecanismos humanos reproduce?</td><td>Jung, Freud, neurociencia de la recompensa, psicología social</td><td>Nivel 2 y 5, Parte VI</td></tr>
+        <tr><td>Alquímica</td><td>¿Cómo se transforma esa energía?</td><td>Tabla Esmeralda, Rosarium, Jung, Edinger</td><td>Nivel 7</td></tr>
+        <tr><td>Práctica</td><td>¿Cómo se trabaja para recuperar el equilibrio?</td><td>Musar, examen ignaciano, psicomagia, hábitos</td><td>Nivel 7, Ejercicios</td></tr>
+      </tbody>
+    </table></div>
+    <div class="warn"><strong>Cuidado y límites.</strong> Este material es educativo y simbólico. Ningún ejercicio promete efectos sobrenaturales ni sustituye la atención psicológica, médica o legal. Si una conducta compulsiva, una deuda, una relación abusiva o un grupo espiritual te está dañando, busca ayuda profesional; el documental lo dice en pantalla al final de cada episodio.</div>
+  </div>
+</section>
+
+<!-- ================= PARTE I ================= -->
+<section class="part" id="p1">
+  <div class="wrap">
+    <div class="part-head"><div class="part-num">I</div><div><div class="eyebrow">Parte I</div><h2>La naturaleza de las potestades</h2></div></div>
+    <div class="read">
+      <h3>¿Qué significa «potestad»?</h3>
+      <p>La palabra viene del latín <em>potestas</em>, poder legítimo o autoridad para actuar. En el Nuevo Testamento traduce el griego <em>exousía</em>: autoridad delegada, un ámbito donde alguien puede ejercer su voluntad. Pablo enumera «principados, potestades, gobernantes de este mundo de tinieblas» (Efesios 6:12) y «tronos, dominaciones, principados, potestades» (Colosenses 1:16). <span class="t hist">Histórico</span></p>
+      <p>La idea de fondo es más antigua. En la Biblia hebrea, Daniel 10:13 habla del «príncipe (<span class="heb">שַׂר</span>, <em>sar</em>) del reino de Persia» que se opone a un ángel, y Deuteronomio 32:8, en la versión de Qumrán y de la Septuaginta, dice que las naciones fueron repartidas según el número de los «hijos de Dios». De ahí nace una noción clave para este documental: una potestad no es sólo un ser, es un <strong>campo de dominio</strong>, un territorio (una nación, una pasión, un oficio) sobre el que una fuerza tiene autoridad. <span class="t trad">Tradición bíblica</span></p>
+      <p>Un ejemplo cotidiano: decimos que alguien «está dominado por el dinero» o que «los celos se apoderaron de ella». El lenguaje común conserva la intuición de que ciertas fuerzas gobiernan un territorio de la vida.</p>
+    </div>
+
+    <h3>Seis palabras que no significan lo mismo</h3>
+    <div class="defs">
+      <div><h4>Entidad</h4><p>Término general para cualquier ser al que se atribuye existencia propia, independiente de quien lo piensa. Para las tradiciones religiosas, ángeles y demonios son entidades.</p><span class="t trad">Tradición</span></div>
+      <div><h4>Demonio</h4><p>Del griego <em>daimon</em>, que en Platón era un intermediario neutro o benéfico (el <em>daimonion</em> de Sócrates). En judaísmo y cristianismo pasó a designar seres hostiles: <em>shedim</em>, ángeles caídos, espíritus impuros. En el islam, los <em>yinn</em> pueden ser creyentes o no; Iblís es su figura rebelde.</p><span class="t hist">Histórico</span></div>
+      <div><h4>Espíritu</h4><p>Hebreo <em>rúaj</em>, griego <em>pneuma</em>, latín <em>spiritus</em>: aliento, viento. Puede designar el alma humana, una fuerza divina o un ser. En Qumrán aparecen dos espíritus: «de la verdad» y «de la perversidad» (1QS III–IV).</p><span class="t hist">Histórico</span></div>
+      <div><h4>Arquetipo</h4><p>Para Jung, una forma heredada de organizar la experiencia (la Madre, el Héroe, la Sombra, el Embaucador). No es una imagen concreta sino una predisposición que produce imágenes en mitos, sueños y conductas.</p><span class="t psi">Psicología junguiana</span></div>
+      <div><h4>Egregor</h4><p>En el ocultismo moderno, una fuerza o «mente de grupo» generada por la atención, la emoción y la intención repetidas de un colectivo. Depende de sus participantes. Se estudia a fondo en la Parte II.</p><span class="t herm">Hermético</span></div>
+      <div><h4>Forma de pensamiento</h4><p>Concepto teosófico (Besant y Leadbeater, <em>Thought-Forms</em>, 1901): cada pensamiento intenso produciría una forma sutil con color y figura. Es individual; el egregor sería su versión colectiva y persistente.</p><span class="t herm">Teosofía</span></div>
+    </div>
+
+    <h3>Las jerarquías comparadas</h3>
+    <p class="read">Las tradiciones ordenan el mundo invisible de maneras distintas. No son listas intercambiables: cada una responde a una teología propia.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Tradición</th><th>Ordenamiento</th><th>Fuente</th><th>Estatus</th></tr></thead>
+      <tbody>
+        <tr><td>Cristiana (Pseudo-Dionisio)</td><td>Nueve coros en tres tríadas: Serafines, Querubines, Tronos · Dominaciones, Virtudes, Potestades · Principados, Arcángeles, Ángeles</td><td><em>De la jerarquía celeste</em>, c. 500 d. C.</td><td><span class="t hist">Histórico</span> <span class="t trad">Cristiana</span></td></tr>
+        <tr><td>Judía (Maimónides)</td><td>Diez grados: Jayot, Ofanim, Erelim, Jashmalim, Serafim, Malajim, Elohim, Bené Elohim, Querubim, Ishim</td><td><em>Mishné Torá</em>, Yesodé haTorá 2:7 (s. XII)</td><td><span class="t trad">Judía</span></td></tr>
+        <tr><td>Cábala luriánica</td><td>Cuatro mundos: Atsilut (emanación), Beriá (creación), Yetsirá (formación), Asiá (acción). Los ángeles habitan sobre todo Yetsirá; las <em>kelipot</em> envuelven las chispas caídas</td><td>Jaim Vital, <em>Ets Jaim</em> (s. XVI)</td><td><span class="t trad">Judía cabalística</span></td></tr>
+        <tr><td>Zohar: el «otro lado»</td><td>La <em>sitra ajra</em> surge del exceso del juicio (Guevurá) separado de la misericordia. Figuras: Samael y Lilit</td><td>Zohar (Castilla, s. XIII); Isaac ha-Cohen, <em>Tratado de la emanación izquierda</em></td><td><span class="t trad">Judía cabalística</span></td></tr>
+        <tr><td>Islam</td><td>Ángeles (<em>malā'ika</em>) de luz, sin libre albedrío; <em>yinn</em> de fuego sin humo, con libre albedrío; Iblís y los <em>shayāṭīn</em>; el susurro (<em>waswās</em>)</td><td>Corán 15:27, 18:50, 114</td><td><span class="t trad">Islámica</span></td></tr>
+        <tr><td>Zoroastrismo</td><td><em>Aša</em> (verdad, orden) frente a <em>Druj</em> (mentira); Amesha Spentas frente a daevas como Aēšma (ira) y Āz (codicia)</td><td>Gathas (Yasna 30); <em>Bundahishn</em></td><td><span class="t trad">Zoroástrica</span></td></tr>
+        <tr><td>Budismo</td><td>Māra y sus hijas Taṇhā, Aratī y Ragā (anhelo, descontento, pasión). Más que seres: personificación de las fuerzas que atan a la mente</td><td>Samyutta Nikāya 4.25; Padhāna Sutta</td><td><span class="t trad">Budista</span></td></tr>
+        <tr><td>Demonología cristiana tardía</td><td>Un príncipe por pecado capital: Lucifer, Mammón, Asmodeo, Leviatán, Belcebú, Satán, Belfegor</td><td>Peter Binsfeld, 1589</td><td><span class="t hist">Histórico</span></td></tr>
+        <tr><td>Psicología profunda</td><td>Arquetipos del inconsciente colectivo; complejos autónomos que «se comportan como personas»</td><td>Jung, OC 8 y 9/1</td><td><span class="t psi">Psicología</span></td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="read">
+      <h3>Lo visible y lo invisible</h3>
+      <p>El axioma hermético «lo que está abajo es como lo que está arriba» procede de la <em>Tabla Esmeralda</em>, texto árabe del siglo VIII o IX traducido al latín en el XII. <span class="t hist">Histórico</span> En la Cábala, la idea paralela es que cada acción humana en el mundo de Asiá repercute en los mundos superiores: el ser humano no es espectador, es participante de la reparación (<em>tikún</em>). <span class="t trad">Judía cabalística</span></p>
+      <p>Desde la psicología, la relación se invierte pero no desaparece: lo «invisible» son los contenidos inconscientes que se manifiestan en la conducta visible. Jung llamó complejos autónomos a esas constelaciones emocionales que actúan como personalidades parciales. <span class="t psi">Psicología</span></p>
+      <h3>¿Qué significa tener un campo de influencia?</h3>
+      <p>Proponemos una definición operativa para el documental <span class="t ped">Modelo pedagógico</span>: el campo de una potestad es <strong>el conjunto de situaciones en las que una persona deja de elegir y empieza a reaccionar según un patrón</strong>. La avaricia gobierna el territorio de los recursos; la lujuria, el del placer y la validación; la manipulación, el de la voluntad ajena. Que ese campo se lea como un ser espiritual, un arquetipo o un hábito neuronal depende de la tradición desde la que se mire. El documental muestra las tres lecturas y deja al espectador el juicio.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PARTE II ================= -->
+<section class="part" id="p2">
+  <div class="wrap">
+    <div class="part-head"><div class="part-num">II</div><div><div class="eyebrow">Parte II</div><h2>El egregor: cómo nace una fuerza colectiva</h2></div></div>
+    <div class="read">
+      <h3>Origen de la palabra</h3>
+      <p>Egregor viene del griego <em>egrēgoroi</em>, «los que velan», los Vigilantes del <em>Libro de Enoc</em> (1 Enoc 6–16, siglos III–II a. C.), ángeles que descienden y se unen a las mujeres humanas. <span class="t hist">Histórico</span> Se suele citar a Victor Hugo, que usa «égrégores» en <em>La Légende des siècles</em> (1859), y a Éliphas Lévi, que en <em>Le Grand Arcane</em> (escrito en 1868, publicado en 1898) los describe como seres poderosos, todavía en el sentido de los Vigilantes.</p>
+      <p>El sentido moderno, el de una entidad creada por un grupo, se consolida en el ocultismo francés y anglosajón del siglo XX. Dion Fortune habla de la «mente de grupo»; las <em>Meditaciones sobre los 22 arcanos mayores del Tarot</em> (Valentin Tomberg, publicadas anónimamente en 1980) dedican la carta XV, El Diablo, a explicar que la voluntad y la imaginación colectivas pueden engendrar «demonios» que luego esclavizan a sus creadores. Esa idea es el corazón de este documental. <span class="t herm">Hermético</span></p>
+
+      <h3>Egregor frente a entidad</h3>
+      <div class="tbl"><table>
+        <thead><tr><th></th><th>Entidad (visión tradicional)</th><th>Egregor (visión ocultista moderna)</th></tr></thead>
+        <tbody>
+          <tr><td>Origen</td><td>Creada por Dios o existente por sí</td><td>Generada por la atención colectiva</td></tr>
+          <tr><td>Dependencia</td><td>Independiente de quien la percibe</td><td>Necesita ser alimentada; se debilita si se la ignora</td></tr>
+          <tr><td>Relación</td><td>Se la invoca, se la expulsa, se la ora</td><td>Se participa en ella; se deja de participar</td></tr>
+          <tr><td>Ejemplo</td><td>Asmodeo en el libro de Tobías</td><td>El «espíritu» de una marca, un club, una secta o una época</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>La anatomía de un egregor</h3>
+      <p>Proponemos cinco ingredientes <span class="t ped">Modelo pedagógico</span>, cada uno con un correlato estudiado por la psicología social <span class="t psi">Psicología</span>:</p>
+      <ol>
+        <li><strong>Pensamiento:</strong> una idea compartida («nunca hay suficiente»). Correlato: los esquemas y las creencias colectivas.</li>
+        <li><strong>Emoción:</strong> la carga que la fija (miedo, deseo, euforia). Correlato: el contagio emocional (Hatfield, Cacioppo y Rapson, 1994) y la «efervescencia colectiva» de Durkheim (1912).</li>
+        <li><strong>Intención:</strong> la dirección hacia la que empuja. Correlato: las normas sociales, que nos dicen qué hacen y qué aprueban los demás.</li>
+        <li><strong>Repetición:</strong> el rito que la mantiene viva. Correlato: el efecto de verdad ilusoria (Hasher, Goldstein y Toppino, 1977): lo que se repite parece más verdadero.</li>
+        <li><strong>Atención:</strong> el alimento. Correlato: la economía de la atención; aquello a lo que atendemos organiza lo que percibimos y deseamos.</li>
+      </ol>
+      <p>Alimentar simbólicamente un egregor es, entonces, darle cualquiera de esos cinco ingredientes: repetir su relato, sentir su emoción, actuar según su intención, practicar sus ritos o mirarlo sin descanso. Debilitarlo es retirar uno a uno esos aportes: cuestionar el relato, regular la emoción, cambiar la intención, romper el rito, desviar la atención.</p>
+      <p>La relación con Jung es estrecha pero no idéntica. El arquetipo es una forma universal y vacía; el egregor sería una forma <em>histórica</em> y concreta, que se llena con el contenido de un grupo. La Avaricia como arquetipo atraviesa todas las culturas; el egregor de la especulación de 1929 o de las compras de pánico de 2020 es una de sus encarnaciones particulares.</p>
+    </div>
+
+    <div class="stage" id="egStage">
+      <canvas id="egCv" aria-label="Animación 1: miles de pensamientos semejantes ascienden desde personas y forman un núcleo que irradia influencia de vuelta" role="img"></canvas>
+      <div class="bar">
+        <label for="egRep">Repetición <input type="range" id="egRep" min="0" max="100" value="55"></label>
+        <label for="egEmo">Carga emocional <input type="range" id="egEmo" min="0" max="100" value="60"></label>
+        <button class="btn" id="egAtt" aria-pressed="false">Retirar la atención</button>
+        <button class="btn" id="egReset">Reiniciar</button>
+      </div>
+      <div class="cap">Animación 1 · El egregor. Representación simbólica. No describe un fenómeno comprobado científicamente: visualiza la hipótesis ocultista y su análogo psicosocial (contagio emocional, repetición, normas).</div>
+    </div>
+    <div class="read small muted"><p>Mueve los controles: con más repetición y emoción, el núcleo crece y sus líneas de influencia tiñen a más personas, que a su vez emiten más pensamientos semejantes. Ése es el bucle de reproducción. Al retirar la atención, el flujo se detiene y la estructura se disuelve poco a poco.</p></div>
+  </div>
+</section>
+
+<!-- ================= PARTE III-IV ================= -->
+<section class="part" id="p3">
+  <div class="wrap">
+    <div class="part-head"><div class="part-num">III</div><div><div class="eyebrow">Partes III y IV</div><h2>La arquitectura de cada potestad</h2></div></div>
+    <div class="read">
+      <p class="lede">Una potestad no es «un demonio que provoca un pecado». Es una fuerza con una raíz, un núcleo, un campo, unos hijos y unos frutos. Y todo lo que tiene estructura puede transformarse.</p>
+      <p>Una advertencia que vale para las tres: la tradición sí ofrece genealogías de los vicios. Gregorio Magno (<em>Moralia in Iob</em> XXXI, 45, c. 590) enumera las «hijas» de cada pecado capital, y Tomás de Aquino las retoma en la <em>Suma Teológica</em>. <span class="t hist">Histórico</span> Donde existen, las citamos. Donde no, construimos clasificaciones pedagógicas de conductas y lo señalamos. No inventamos entidades ni nombres demonológicos.</p>
+    </div>
+
+    <div class="stage" id="potStage" style="--pc:var(--av)">
+      <canvas id="potCv" role="img" aria-label="Animaciones 2, 3, 4 y 6: la potestad, sus hijos, sus frutos y su transformación"></canvas>
+      <div class="bar">
+        <div class="seg" role="group" aria-label="Fase">
+          <button class="btn on" data-ph="0">2 · La potestad</button>
+          <button class="btn" data-ph="1">3 · Los hijos</button>
+          <button class="btn" data-ph="2">4 · Los frutos</button>
+          <button class="btn" data-ph="3">6 · Transformación</button>
+        </div>
+        <button class="btn" id="potPlay">▶ Reproducir secuencia</button>
+      </div>
+      <div class="cap" id="potCap">Animáticas 2–4 y 6 · La figura es arquetípica y sobria, no un demonio. Cambia de potestad con las pestañas de abajo.</div>
+    </div>
+
+    <div class="ptabs" role="tablist" aria-label="Potestades">
+      <button class="ptab" role="tab" id="tab-av" aria-controls="pan-av" aria-selected="true" style="--pc:var(--av)" data-p="avaricia"><span class="n">Avaricia</span><span class="s">EL DESEO DE POSEER</span></button>
+      <button class="ptab" role="tab" id="tab-lu" aria-controls="pan-lu" aria-selected="false" style="--pc:var(--lu)" data-p="lujuria"><span class="n">Lujuria</span><span class="s">EL DESEO DE SATISFACCIÓN</span></button>
+      <button class="ptab" role="tab" id="tab-ma" aria-controls="pan-ma" aria-selected="false" style="--pc:var(--ma)" data-p="manipulacion"><span class="n">Manipulación</span><span class="s">EL DESEO DE DOMINAR LA VOLUNTAD</span></button>
+    </div>
+
+    <!-- ===== AVARICIA ===== -->
+    <div class="ppanel" id="pan-av" role="tabpanel" aria-labelledby="tab-av" style="--pc:var(--av)">
+      <div class="lvl"><div><div class="lnum">Nivel 1</div><div class="lname">Identidad</div></div><div>
+        <p><strong>Etimología.</strong> Latín <em>avaritia</em>, de <em>avere</em>, «desear ardientemente». Griego <em>philargyría</em>, «amor a la plata», uno de los ocho <em>logismoi</em> de Evagrio Póntico (s. IV). Hebreo: no hay un término único; se habla de <em>tsarut ayin</em> («ojo estrecho», tacañería) frente a <em>ayin tová</em> («ojo bueno», generosidad). Pali <em>lobha</em> (codicia) y <em>macchariya</em> (mezquindad). <span class="t hist">Histórico</span></p>
+        <p><strong>Mammón.</strong> Del arameo <em>māmōnā</em>, «riqueza». En el hebreo rabínico <em>mamón</em> es neutro: «que el dinero de tu prójimo te sea tan querido como el tuyo» (Pirké Avot 2:12). Jesús lo convierte en rival de Dios: «no podéis servir a Dios y a Mammón» (Mateo 6:24; Lucas 16:13). Una hipótesis filológica lo vincula a la raíz <em>'mn</em>, la de <em>emuná</em> y «amén»: «aquello en lo que se confía». Si es cierta, Mammón es literalmente la confianza puesta en el lugar equivocado. <span class="t hist">Histórico, hipótesis</span></p>
+        <p>La personificación es medieval y renacentista: Binsfeld (1589) lo nombra príncipe de la avaricia; Milton lo describe en <em>El paraíso perdido</em> (I, 678–688) mirando siempre hacia abajo, al oro del pavimento celeste. <span class="t hist">Histórico</span></p>
+        <div class="tbl"><table><thead><tr><th>Tradición</th><th>Figura o concepto</th><th>Fuente</th></tr></thead><tbody>
+          <tr><td>Judía</td><td>Sin demonio propio. Riqueza neutra; el problema es el «ojo estrecho» y la falta de <em>tsedaká</em></td><td>Avot 2:12, 4:1, 5:10</td></tr>
+          <tr><td>Cristiana</td><td>Mammón; <em>radix omnium malorum cupiditas</em></td><td>Mt 6:24; 1 Tim 6:10; Binsfeld</td></tr>
+          <tr><td>Grecorromana</td><td>Pluto (Plutón en Dante, guardián del cuarto círculo de avaros y pródigos)</td><td><em>Infierno</em> VII</td></tr>
+          <tr><td>Zoroástrica / maniquea</td><td>Āz, demonio femenino de la codicia insaciable</td><td><em>Bundahishn</em>; textos maniqueos</td></tr>
+          <tr><td>Islámica</td><td>El afán de acumular: «la rivalidad en acumular os distrae» (sura 102); el que «amontona riqueza y la cuenta» (104:2)</td><td>Corán</td></tr>
+          <tr><td>Budista</td><td>Lobha, una de las tres raíces malsanas; cinco clases de mezquindad, incluida la del conocimiento</td><td>AN 5.254</td></tr>
+          <tr><td>Hindú</td><td>Lobha, una de las «tres puertas del infierno» junto a kāma y krodha</td><td>Bhagavad Gītā 16:21</td></tr>
+          <tr><td>Grimorios</td><td>Lucifugo Rofocale, ministro que concede tesoros a cambio de un pacto</td><td><em>Grand Grimoire</em> (s. XVIII–XIX)</td></tr>
+        </tbody></table></div>
+      </div></div>
+
+      <div class="lvl"><div><div class="lnum">Nivel 2</div><div class="lname">Naturaleza</div></div><div>
+        <p><strong>Deseo central:</strong> asegurar la existencia mediante la posesión. <strong>Qué busca dominar:</strong> recursos, personas, oportunidades, el futuro. <strong>Energía simbólica:</strong> la contracción; lo que debía circular se detiene. <strong>Desequilibrio:</strong> la confusión entre <em>tener</em> y <em>ser</em>. <span class="t ped">Modelo pedagógico</span></p>
+        <p><strong>Qué la alimenta:</strong> el miedo a la escasez y la comparación. La economía conductual muestra que una pérdida pesa psicológicamente unas dos veces más que una ganancia equivalente (aversión a la pérdida: Kahneman y Tversky, 1979), y que la escasez estrecha la atención en un «túnel» que deja fuera todo lo demás (Mullainathan y Shafir, 2013). <span class="t psi">Psicología</span></p>
+        <p><strong>Vulnerabilidades que aprovecha:</strong> heridas de carencia en la infancia, precariedad real, identidad frágil que se apoya en objetos, y la «cinta hedónica»: nos adaptamos rápido a lo que conseguimos y volvemos a desear (Brickman y Campbell, 1971).</p>
+        <p><strong>Sus cuatro territorios:</strong> el <em>dinero</em> (acumular más allá de lo necesario); el <em>conocimiento</em> (no compartir información para conservar poder; el budismo habla de «mezquindad del Dharma»); las <em>relaciones</em> (poseer a la pareja, a los hijos, a los amigos); la <em>espiritualidad</em>. San Juan de la Cruz describe la «avaricia espiritual» de los principiantes que coleccionan rosarios, libros y consolaciones (<em>Noche oscura</em> I, 3). <span class="t hist">Histórico</span></p>
+      </div></div>
+
+      <div class="lvl"><div><div class="lnum">Nivel 3</div><div class="lname">Egregor</div></div><div>
+        <div class="chain"><span>Origen: miedo a no tener suficiente</span>→<span>Núcleo: «retener es estar a salvo»</span>→<span>Campo: dinero, saber, afectos</span>→<span>Reproducción: comparación, publicidad, cultura de la escasez</span></div>
+        <p><strong>Manifestación individual:</strong> la persona que revisa su cuenta tres veces al día, que no presta un libro, que no delega por miedo a perder su lugar. <strong>Manifestación colectiva:</strong> las burbujas especulativas, las compras de pánico de marzo de 2020, los monopolios. El relato se refuerza solo: cuanto más se acapara, más escasea, y cuanto más escasea, más se acapara. <span class="t ped">Modelo pedagógico</span></p>
+      </div></div>
+
+      <div class="lvl"><div><div class="lnum">Nivel 4</div><div class="lname">La potestad y sus hijos</div></div><div>
+        <p><strong>Genealogía tradicional.</strong> Gregorio Magno da a la avaricia siete hijas: traición, fraude, engaño, perjurio, inquietud, violencia y dureza de corazón contra la misericordia (<em>Moralia</em> XXXI, 45; Tomás de Aquino, <em>S. Th.</em> II-II q.118 a.8). Fíjate en que tres de ellas pertenecen al territorio de la manipulación: la tradición ya veía que el engaño nace a menudo de la codicia. <span class="t hist">Histórico</span></p>
+        <p><strong>Genealogía pedagógica de este documental</strong> <span class="t ped">Modelo pedagógico</span>: POTESTAD → HIJOS → MANIFESTACIONES → FRUTOS.</p>
+        <div class="gene">
+          <div class="branch"><h5>Rama de la retención</h5><ul>
+            <li><b>Tacañería</b>Negar lo justo: propina, tiempo, reconocimiento. → Fruto: vínculos fríos.</li>
+            <li><b>Acaparamiento</b>Guardar objetos, información o contactos «por si acaso». → Fruto: estancamiento.</li>
+            <li><b>Apego</b>No poder soltar personas, roles, etapas. → Fruto: duelo bloqueado.</li>
+            <li><b>Miedo a perder</b>Hipervigilancia y control de lo propio. → Fruto: ansiedad, insomnio.</li>
+          </ul></div>
+          <div class="branch"><h5>Rama de la expansión</h5><ul>
+            <li><b>Codicia</b>Querer más aunque ya baste; comparación continua. → Fruto: insatisfacción crónica.</li>
+            <li><b>Materialismo</b>La identidad se mide en posesiones. → Fruto: vacío, deuda.</li>
+          </ul></div>
+          <div class="branch"><h5>Rama relacional</h5><ul>
+            <li><b>Egoísmo</b>Decidir sin considerar al otro. → Fruto: relaciones transaccionales.</li>
+            <li><b>Envidia</b>Dolor por el bien ajeno; «la envidia, el deseo y la búsqueda de honores sacan al hombre del mundo» (Avot 4:21). → Fruto: resentimiento.</li>
+            <li><b>Explotación</b>Usar a otros como recursos. → Fruto: injusticia, culpa, conflicto social.</li>
+          </ul></div>
+        </div>
+      </div></div>
+
+      <div class="lvl"><div><div class="lnum">Nivel 5</div><div class="lname">Los frutos</div></div><div>
+        <div class="tbl"><table><thead><tr><th>Plano</th><th>Consecuencia</th></tr></thead><tbody>
+          <tr><td>Espiritual</td><td>La confianza (<em>bitajón</em>, en Bahya ibn Paquda) se desplaza de lo trascendente a lo acumulado. Pérdida del sentido de don.</td></tr>
+          <tr><td>Emocional</td><td>Ansiedad de base, incapacidad de disfrutar lo que se tiene. «Quien ama el dinero no se sacia de dinero» (Eclesiastés 5:9).</td></tr>
+          <tr><td>Mental</td><td>Visión de túnel, cálculo constante, pensamiento de suma cero.</td></tr>
+          <tr><td>Relacional</td><td>Desconfianza, vínculos condicionados al intercambio, conflictos de herencia.</td></tr>
+          <tr><td>Social</td><td>Desigualdad, explotación, corrupción. Los valores materialistas se asocian con menor bienestar (Kasser, 2002). <span class="t psi">Psicología</span></td></tr>
+          <tr><td>Material</td><td>Paradójicamente, acumulación sin uso: objetos, dinero inmóvil, oportunidades perdidas por no arriesgar.</td></tr>
+        </tbody></table></div>
+      </div></div>
+
+      <div class="lvl"><div><div class="lnum">Nivel 6</div><div class="lname">Correspondencias</div></div><div>
+        <div class="tbl"><table><thead><tr><th>Dimensión</th><th>Correspondencia</th><th>Estatus</th></tr></thead><tbody>
+          <tr><td>Sefirot</td><td>Jésed bloqueado (el dar se detiene) y Guevurá en exceso (retener). Maljut como identificación con la materia. Hod como lugar de la gratitud que se apaga</td><td><span class="t ped">Pedagógico</span> sobre base <span class="t trad">judía</span> (Jésed = dar, Guevurá = contener)</td></tr>
+          <tr><td>Raíz cabalística</td><td>El «deseo de recibir sólo para sí» frente a «recibir para dar» (Yehuda Ashlag, s. XX)</td><td><span class="t trad">Judía</span></td></tr>
+          <tr><td>Qliphoth</td><td>Gha'agsheklah («los perturbadores»), opuesta a Jésed; Lilit/Nahemoth en Maljut</td><td><span class="t herm">Hermético</span> (Mathers, 777). Su vínculo con la avaricia es <span class="t ped">nuestro</span></td></tr>
+          <tr><td>Planeta</td><td>Júpiter: en el <em>Poimandres</em> el alma devuelve en la sexta esfera «la codicia de riquezas». Listas posteriores la atribuyen a Saturno</td><td><span class="t hist">Corpus Hermeticum I, 25</span> · <span class="t herm">Hermético</span></td></tr>
+          <tr><td>Signo zodiacal</td><td>Ninguno tradicional. Tauro o Capricornio son asociaciones de astrología popular moderna</td><td>Sin base tradicional</td></tr>
+          <tr><td>Elemento</td><td>Tierra (densidad, fijación)</td><td><span class="t ped">Pedagógico</span></td></tr>
+          <tr><td>Letra hebrea</td><td>Guímel: el <em>Séfer Yetsirá</em> le asigna el par riqueza / pobreza (versión del Gra). El Talmud lee Guímel-Dálet como <em>gomel dalim</em>, «sé bondadoso con los pobres» (Shabat 104a)</td><td><span class="t trad">Judía</span>. La asignación de letras a planetas varía según las versiones</td></tr>
+          <tr><td>Nombre divino</td><td>El (<span class="heb">אל</span>), asociado a Jésed: «el Jésed de El es todo el día» (Salmo 52:3)</td><td><span class="t trad">Judía cabalística</span></td></tr>
+          <tr><td>Ángel</td><td>Tsadkiel, arcángel de Jésed y de Júpiter</td><td><span class="t herm">Hermético</span></td></tr>
+          <tr><td>Demonología</td><td>Mammón; Lucifugo Rofocale; Āz; Pluto dantesco</td><td><span class="t hist">Histórico</span>, de tradiciones distintas</td></tr>
+          <tr><td>Arquetipo</td><td>El dragón que guarda el tesoro sin poder usarlo (Fafnir en la <em>Saga de los Volsungos</em>); la sombra del Rey</td><td><span class="t hist">Mito</span> · <span class="t psi">Lectura junguiana</span></td></tr>
+          <tr><td>Centro de energía</td><td>Mūlādhāra como «seguridad y supervivencia»</td><td>Lectura psicológica occidental del s. XX; los tantras clásicos no asignan vicios a los chakras</td></tr>
+        </tbody></table></div>
+      </div></div>
+
+      <div class="lvl"><div><div class="lnum">Nivel 7</div><div class="lname">Contrarrestar y transformar</div></div><div>
+        <div class="tbl"><table><thead><tr><th>Vía</th><th>Práctica</th><th>Tradición y seguridad</th></tr></thead><tbody>
+          <tr><td>Cábala</td><td>Convertir el «recibir para sí» en «recibir para dar». La <em>tsedaká</em> (de <em>tsedek</em>, justicia) no es caridad opcional sino justicia debida. Los ocho grados de Maimónides culminan en dar al otro los medios para no necesitar (Matnot Aniyim 10:7)</td><td><span class="t trad">Judía</span> · Seguro</td></tr>
+          <tr><td>Cábala Maasit</td><td>La tradición documenta la caja de <em>tsedaká</em> en el hogar y la recitación de Salmos; no existe un amuleto «contra la avaricia» documentado</td><td><span class="t trad">Judía</span> · No inventamos amuletos</td></tr>
+          <tr><td>Musar</td><td>Trabajar una cualidad por semana: el <em>Jeshbón haNéfesh</em> (Lefin, 1812) incluye justicia y frugalidad. Ojo: la frugalidad es virtud, la tacañería no</td><td><span class="t trad">Judía</span> · Seguro</td></tr>
+          <tr><td>Alquimia espiritual</td><td>Saturno-plomo hacia el oro: «nuestro oro no es el oro vulgar» (<em>Rosarium philosophorum</em>, 1550). Operación: <em>solutio</em>, disolver la dureza</td><td><span class="t hist">Histórico</span> · <span class="t ped">Lectura simbólica</span></td></tr>
+          <tr><td>Magia ceremonial histórica</td><td>Marsilio Ficino (<em>De vita</em>, 1489) proponía música, colores e imágenes para equilibrar las influencias planetarias. Se presenta como historia, no como receta</td><td><span class="t hist">Histórico</span></td></tr>
+          <tr><td>Oración y contemplación</td><td>Salmo 112 («reparte, da a los pobres»); <em>dāna</em> como primera perfección budista; <em>zakāt</em> y <em>ṣadaqa</em> en el islam; «el que se libra de la avaricia de su alma, ése prospera» (Corán 59:9)</td><td>Varias · Seguro</td></tr>
+          <tr><td>Psicología de la sombra</td><td>Rastrear la escena de carencia original; distinguir necesidad real de miedo</td><td><span class="t psi">Psicología</span></td></tr>
+          <tr><td>Psicomagia</td><td>«La moneda que viaja» (ver Ejercicios)</td><td>Simbólico · Seguro</td></tr>
+          <tr><td>Hábitos</td><td>Dar de forma automática (porcentaje fijo); gastar en otros aumenta el bienestar más que gastar en uno mismo (Dunn, Aknin y Norton, 2008); diario de gratitud (Emmons y McCullough, 2003)</td><td><span class="t psi">Evidencia moderada</span></td></tr>
+          <tr><td>Virtudes</td><td>Generosidad, gratitud, confianza, justicia, administración consciente. Aristóteles: la liberalidad es el término medio entre la prodigalidad y la avaricia (<em>Ética a Nicómaco</em> IV, 1)</td><td>Filosófica</td></tr>
+        </tbody></table></div>
+      </div></div>
+    </div>
+
+    <!-- ===== LUJURIA ===== -->
+    <div class="ppanel" id="pan-lu" role="tabpanel" aria-labelledby="tab-lu" style="--pc:var(--lu)" hidden>
+      <div class="lvl"><div><div class="lnum">Nivel 1</div><div class="lname">Identidad</div></div><div>
+        <p><strong>Etimología.</strong> Latín <em>luxuria</em>: exceso, exuberancia; se decía de la vegetación que crece sin control (de ahí «lujuriante»). Sólo después pasó a nombrar el deseo sexual desordenado. Griego <em>porneía</em> en Evagrio. Hebreo <em>taavá</em>, «ansia»: el lugar donde murió el pueblo en el desierto se llamó <em>Kivrot haTaavá</em>, «tumbas del ansia» (Números 11:34). Sánscrito <em>kāma</em>; pali <em>rāga</em> y <em>taṇhā</em>. <span class="t hist">Histórico</span></p>
+        <p><strong>Asmodeo.</strong> Aparece en el libro de Tobías (3:8), donde mata a los siete maridos de Sara la noche de bodas. El arcángel Rafael enseña a Tobías a quemar el corazón y el hígado de un pez; el demonio huye a Egipto y Rafael lo ata (8:2–3). En el Talmud (Guitín 68a–b), Ashmedai es rey de los <em>shedim</em>, astuto y ambiguo, capturado por Benaías para el rey Salomón. El <em>Testamento de Salomón</em> lo hace enemigo de los recién casados. Una hipótesis muy citada, aunque debatida, deriva su nombre del avéstico <em>Aēšma-daēva</em>, demonio de la ira. <span class="t hist">Histórico</span></p>
+        <p>Binsfeld (1589) lo nombra príncipe de la lujuria. En el <em>Ars Goetia</em> (s. XVII) es Asmoday, rey de tres cabezas. Ojo: en las tablas herméticas de Crowley (<em>Liber 777</em>) Asmodeo no aparece en Yesod sino en Guevurá. Las listas no coinciden, y eso hay que decirlo. <span class="t herm">Hermético</span></p>
+        <div class="tbl"><table><thead><tr><th>Tradición</th><th>Figura o concepto</th><th>Fuente</th></tr></thead><tbody>
+          <tr><td>Judía</td><td>Ashmedai; Lilit (Isaías 34:14; <em>Alfabeto de Ben Sira</em>, s. VIII–X; Zohar); Naamá en el Zohar</td><td>Talmud; Zohar</td></tr>
+          <tr><td>Cristiana</td><td>Asmodeo; íncubos y súcubos (Agustín, <em>Ciudad de Dios</em> XV, 23)</td><td>Tobías; Binsfeld</td></tr>
+          <tr><td>Griega</td><td>Afrodita Pandemos (amor vulgar) frente a Afrodita Urania (amor celeste)</td><td>Platón, <em>Banquete</em> 180d</td></tr>
+          <tr><td>Hindú</td><td>Kāmadeva, reducido a cenizas por el tercer ojo de Shiva y luego restaurado sin cuerpo</td><td>Kālidāsa, <em>Kumārasambhava</em> III</td></tr>
+          <tr><td>Budista</td><td>Las hijas de Māra: Taṇhā, Aratī, Ragā, que intentan seducir al Buda</td><td>SN 4.25</td></tr>
+          <tr><td>Islámica</td><td>La <em>shahwa</em> (apetito) y el alma que incita al mal (<em>nafs ammāra</em>); José resiste en la sura 12</td><td>Corán 12:23–24, 12:53</td></tr>
+          <tr><td>Zoroástrica</td><td>Āz, también apetito insaciable</td><td><em>Bundahishn</em></td></tr>
+        </tbody></table></div>
+      </div></div>
+
+      <div class="lvl"><div><div class="lnum">Nivel 2</div><div class="lname">Naturaleza</div></div><div>
+        <p><strong>Deseo central:</strong> la satisfacción inmediata. <strong>Qué busca dominar:</strong> la voluntad, convirtiendo el deseo en mandato. <strong>Energía simbólica:</strong> la dispersión; la fuerza vital que debía crear vínculo o belleza se derrama en estímulos. <strong>Desequilibrio:</strong> el placer sin presencia y el otro convertido en objeto. <span class="t ped">Modelo pedagógico</span></p>
+        <p>La sexualidad no es el problema. La tradición judía dice que sin el impulso (<em>yétser</em>) «nadie construiría una casa, ni se casaría, ni tendría hijos» (Bereshit Rabá 9:7). La diferencia está entre <strong>un deseo que la persona habita</strong> y <strong>un deseo que gobierna a la persona</strong>. <span class="t trad">Judía</span></p>
+        <p><strong>Qué la alimenta:</strong> la neurociencia distingue el «querer» (dopamina, saliencia de incentivo) del «gustar» (placer real, sistemas opioides). En la compulsión, el querer crece mientras el gustar se queda igual o disminuye (Berridge y Robinson, 1998). Los estímulos supranormales, más intensos que los naturales, capturan ese sistema (Tinbergen; Barrett, 2010), y las recompensas intermitentes, como el scroll o las aplicaciones de citas, lo fijan con más fuerza. La OMS reconoce el trastorno de conducta sexual compulsiva (CIE-11, 6C72). <span class="t psi">Ciencia</span></p>
+        <p><strong>Vulnerabilidades:</strong> soledad, necesidad de validación, estrés y aburrimiento, heridas de apego. A menudo la lujuria compulsiva es un intento de calmar otra cosa.</p>
+      </div></div>
+
+      <div class="lvl"><div><div class="lnum">Nivel 3</div><div class="lname">Egregor</div></div><div>
+        <div class="chain"><span>Origen: vacío o tensión no reconocidos</span>→<span>Núcleo: «el placer me completa»</span>→<span>Campo: cuerpo, imagen, pantalla</span>→<span>Reproducción: estímulo, novedad, recompensa intermitente</span></div>
+        <p><strong>Individual:</strong> fantasía que ocupa la mente, búsqueda nocturna de estímulo, seducción como prueba de valor. <strong>Colectivo:</strong> la economía de la atención que monetiza el deseo, la cosificación en la publicidad, la cultura del «like». El egregor se alimenta de miradas, y hoy las miradas se cuentan. <span class="t ped">Modelo pedagógico</span></p>
+      </div></div>
+
+      <div class="lvl"><div><div class="lnum">Nivel 4</div><div class="lname">La potestad y sus hijos</div></div><div>
+        <p><strong>Genealogía tradicional.</strong> Las hijas de la lujuria según Gregorio Magno: ceguera de la mente, irreflexión, inconstancia, precipitación, amor de sí, odio a Dios, apego a este mundo y desesperanza del venidero (<em>Moralia</em> XXXI, 45; <em>S. Th.</em> II-II q.153 a.5). Gregorio vio algo que la psicología confirma: el primer fruto es cognitivo, una mente que deja de ver con claridad. <span class="t hist">Histórico</span></p>
+        <p><strong>Genealogía pedagógica</strong> <span class="t ped">Modelo pedagógico</span>:</p>
+        <div class="gene">
+          <div class="branch"><h5>Rama de la mente</h5><ul>
+            <li><b>Obsesión</b>Una persona o una imagen ocupa el pensamiento. → Fruto: pérdida de foco.</li>
+            <li><b>Fantasía compulsiva</b>Vivir en escenarios imaginados. → Fruto: desconexión de lo real.</li>
+          </ul></div>
+          <div class="branch"><h5>Rama del vínculo</h5><ul>
+            <li><b>Seducción interesada</b>Atraer para obtener algo. → Fruto: vínculos instrumentales.</li>
+            <li><b>Cosificación</b>Ver al otro como cuerpo o función. → Fruto: incapacidad de intimidad.</li>
+            <li><b>Infidelidad</b>Romper el pacto. → Fruto: traición, ruptura de confianza.</li>
+          </ul></div>
+          <div class="branch"><h5>Rama de la dependencia</h5><ul>
+            <li><b>Dependencia del placer</b>Necesitar el estímulo para regularse. → Fruto: tolerancia, vacío.</li>
+            <li><b>Búsqueda de validación</b>El deseo ajeno como medida del propio valor. → Fruto: autoestima prestada.</li>
+            <li><b>Falta de límites</b>No saber decir no, ni a uno mismo ni al otro. → Fruto: conductas de riesgo.</li>
+          </ul></div>
+        </div>
+      </div></div>
+
+      <div class="lvl"><div><div class="lnum">Nivel 5</div><div class="lname">Los frutos</div></div><div>
+        <div class="tbl"><table><thead><tr><th>Plano</th><th>Consecuencia</th></tr></thead><tbody>
+          <tr><td>Espiritual</td><td>La energía de Yesod, que en la Cábala transmite la vida, se derrama sin dirección (<em>pegam habrit</em>, daño al pacto).</td></tr>
+          <tr><td>Emocional</td><td>Vergüenza, ciclos de euforia y vacío, ansiedad.</td></tr>
+          <tr><td>Mental</td><td>La «ceguera de la mente» de Gregorio: menor atención, decisiones impulsivas.</td></tr>
+          <tr><td>Relacional</td><td>Desconfianza, celos, rupturas, dificultad para la intimidad real.</td></tr>
+          <tr><td>Social</td><td>Normalización de la cosificación; explotación sexual como industria.</td></tr>
+          <tr><td>Material</td><td>Tiempo perdido, gastos, riesgos para la salud.</td></tr>
+        </tbody></table></div>
+      </div></div>
+
+      <div class="lvl"><div><div class="lnum">Nivel 6</div><div class="lname">Correspondencias</div></div><div>
+        <div class="tbl"><table><thead><tr><th>Dimensión</th><th>Correspondencia</th><th>Estatus</th></tr></thead><tbody>
+          <tr><td>Sefirot</td><td>Yesod: fundamento, pacto y sexualidad; asociado a José el Justo, que resiste a la mujer de Potifar. Nétsaj como deseo y atracción; Tiféret como amor integrado</td><td>Yesod: <span class="t trad">judía</span>. Nétsaj-deseo: <span class="t herm">hermético</span></td></tr>
+          <tr><td>Qliphoth</td><td>Gamaliel («los obscenos») en Yesod; A'arab Zaraq («los cuervos de la dispersión») en Nétsaj</td><td><span class="t herm">Hermético</span> (777)</td></tr>
+          <tr><td>Planeta</td><td>Venus: en el <em>Poimandres</em> el alma devuelve en la tercera esfera «el engaño del deseo». La Luna, regente hermética de Yesod</td><td><span class="t hist">Corpus Hermeticum I, 25</span> · <span class="t herm">Hermético</span></td></tr>
+          <tr><td>Signo zodiacal</td><td>Ninguno tradicional</td><td>Sin base tradicional</td></tr>
+          <tr><td>Elemento</td><td>Agua (Luna, Yesod) y fuego del deseo</td><td><span class="t herm">Hermético</span> · <span class="t ped">Pedagógico</span></td></tr>
+          <tr><td>Letra hebrea</td><td>Dálet: el <em>Séfer Yetsirá</em> le asigna el par semilla / desolación</td><td><span class="t trad">Judía</span>. Vínculo con la lujuria: <span class="t ped">nuestro</span></td></tr>
+          <tr><td>Nombre divino</td><td>Shaddai o El Jai, asociados a Yesod</td><td><span class="t trad">Judía cabalística</span></td></tr>
+          <tr><td>Ángeles</td><td>Rafael, que ata a Asmodeo (Tobías 8:3); Gabriel (Yesod, Luna) y Haniel (Nétsaj, Venus)</td><td>Rafael: <span class="t trad">bíblica</span>. Los demás: <span class="t herm">hermético</span></td></tr>
+          <tr><td>Demonología</td><td>Asmodeo, Lilit, Naamá, íncubos y súcubos</td><td><span class="t hist">Histórico</span></td></tr>
+          <tr><td>Arquetipo</td><td>Eros; la proyección del <em>anima</em> o el <em>animus</em>; Don Juan (Tirso de Molina, c. 1630)</td><td><span class="t psi">Junguiana</span> · literaria</td></tr>
+          <tr><td>Centro de energía</td><td>Svādhiṣṭhāna como sexualidad y creatividad</td><td>Lectura occidental moderna</td></tr>
+        </tbody></table></div>
+      </div></div>
+
+      <div class="lvl"><div><div class="lnum">Nivel 7</div><div class="lname">Contrarrestar y transformar</div></div><div>
+        <div class="tbl"><table><thead><tr><th>Vía</th><th>Práctica</th><th>Tradición y seguridad</th></tr></thead><tbody>
+          <tr><td>Cábala</td><td>Tikún de Yesod: guardar el pacto como cuidado de la energía vital, no como represión. El Tania enseña que lo permitido (<em>kelipat nogá</em>) puede elevarse cuando se vive con intención</td><td><span class="t trad">Judía jasídica</span></td></tr>
+          <tr><td>Cábala Maasit y oración</td><td>El <em>Tikún haKlalí</em> de Rabí Najman de Breslov: diez salmos (16, 32, 41, 42, 59, 77, 90, 105, 137, 150) para reparar el daño al pacto. Documentado y en uso</td><td><span class="t trad">Judía jasídica</span> · Seguro</td></tr>
+          <tr><td>Filosofía</td><td>La escala del amor de Diotima: del cuerpo bello a la belleza misma (<em>Banquete</em> 210a–212a). El deseo no se destruye: asciende</td><td>Platónica</td></tr>
+          <tr><td>Alquimia espiritual</td><td>Venus-cobre; <em>sublimatio</em> y <em>coniunctio</em>. Jung analiza las imágenes del <em>Rosarium</em> como unión interior de opuestos (<em>La psicología de la transferencia</em>, 1946)</td><td><span class="t hist">Histórico</span> · <span class="t psi">Junguiana</span></td></tr>
+          <tr><td>Tradición cristiana</td><td>Prudencio, <em>Psicomaquia</em> (c. 405): la Castidad vence a la Lujuria. Juan de la Cruz describe la «lujuria espiritual» (<em>Noche oscura</em> I, 4)</td><td><span class="t hist">Histórico</span></td></tr>
+          <tr><td>Psicología de la sombra</td><td>Preguntar qué busca realmente el deseo: descanso, conexión, reconocimiento, consuelo</td><td><span class="t psi">Psicología</span></td></tr>
+          <tr><td>Psicomagia</td><td>«La carta al deseo y la semilla» (ver Ejercicios)</td><td>Simbólico · Seguro</td></tr>
+          <tr><td>Hábitos</td><td>«Surfear el impulso» (Marlatt; Bowen et al., 2010): observar la urgencia, que sube y baja en minutos. Intenciones de implementación «si… entonces…» (Gollwitzer, 1999). Reducir estímulos en el entorno</td><td><span class="t psi">Evidencia moderada</span></td></tr>
+          <tr><td>Virtudes</td><td>Templanza (<em>sophrosyne</em>), conciencia, amor, integridad, dominio propio. «¿Quién es fuerte? El que domina su impulso» (Avot 4:1)</td><td>Varias</td></tr>
+        </tbody></table></div>
+        <div class="note"><b>Ayuda profesional</b>Si hay compulsión sexual, consumo que interfiere con la vida o conductas de riesgo, el trabajo simbólico acompaña pero no sustituye la terapia especializada.</div>
+      </div></div>
+    </div>
+
+    <!-- ===== MANIPULACIÓN ===== -->
+    <div class="ppanel" id="pan-ma" role="tabpanel" aria-labelledby="tab-ma" style="--pc:var(--ma)" hidden>
+      <div class="lvl"><div><div class="lnum">Nivel 1</div><div class="lname">Identidad</div></div><div>
+        <p><strong>Etimología.</strong> Latín <em>manipulus</em>, «manojo», de <em>manus</em>, mano: manejar algo con las manos. El sentido de manejar personas es moderno. Hebreo <em>shéker</em> (mentira), <em>mirmá</em> (engaño) y un concepto rabínico extraordinario: <em>guenevat daat</em>, «robo de la mente», prohibido incluso con quien no es judío (Julín 94a). Griego <em>apátē</em> (engaño) y <em>dólos</em> (ardid). Avéstico <em>druj</em>, «la Mentira». Pali <em>māyā</em> (disimulo) y <em>sāṭheyya</em> (fraude). <span class="t hist">Histórico</span></p>
+        <p>La manipulación no es un pecado capital y no tiene un príncipe en la lista de Binsfeld. Pero el engaño como fuerza cósmica es uno de los arquetipos más antiguos. <span class="t hist">Histórico</span></p>
+        <div class="tbl"><table><thead><tr><th>Tradición</th><th>Figura de la mentira y la ilusión</th><th>Fuente</th></tr></thead><tbody>
+          <tr><td>Zoroástrica</td><td><em>Druj</em>, la Mentira, opuesta a <em>Aša</em>, la Verdad-Orden. Quizá la primera teología que convierte la mentira en principio cósmico</td><td>Gathas, Yasna 30</td></tr>
+          <tr><td>Judía</td><td>La serpiente «astuta» (<em>arum</em>, Génesis 3:1); <em>ha-satán</em>, el acusador (Job 1–2); Samael, que cabalga la serpiente (Pirké de Rabí Eliezer 13)</td><td>Biblia; midrash; Zohar</td></tr>
+          <tr><td>Qumrán</td><td>El «espíritu de la perversidad» frente al «espíritu de la verdad»; Belial</td><td>Regla de la Comunidad, 1QS III–IV</td></tr>
+          <tr><td>Cristiana</td><td>El diablo, «mentiroso y padre de la mentira» (Juan 8:44)</td><td>Nuevo Testamento</td></tr>
+          <tr><td>Islámica</td><td>El susurrador que se esconde (<em>al-waswās al-jannās</em>); el Dayyāl, «el impostor» del fin de los tiempos</td><td>Corán 114; hadiz</td></tr>
+          <tr><td>Budista</td><td>Māra, que adopta formas para confundir al practicante</td><td>Māra Saṃyutta</td></tr>
+          <tr><td>Griega</td><td>Apate, hija de la Noche (Hesíodo, <em>Teogonía</em> 224); Hermes, que roba el ganado de Apolo y miente al nacer</td><td>Hesíodo; <em>Himno homérico a Hermes</em></td></tr>
+          <tr><td>Nórdica</td><td>Loki, el embaucador</td><td><em>Edda</em></td></tr>
+          <tr><td>Dante</td><td>Gerión, «sucia imagen del fraude»: rostro de hombre justo y cuerpo de serpiente. El fraude ocupa los círculos más bajos porque es propio del ser humano</td><td><em>Infierno</em> XI y XVII</td></tr>
+          <tr><td>Hindú</td><td>Cuidado: <em>māyā</em> en el Vedānta es la ilusión cósmica, no un demonio ni una conducta. No es lo mismo que la <em>māyā</em> pali (disimulo)</td><td>Distinción necesaria</td></tr>
+        </tbody></table></div>
+      </div></div>
+
+      <div class="lvl"><div><div class="lnum">Nivel 2</div><div class="lname">Naturaleza</div></div><div>
+        <p><strong>Deseo central:</strong> dominar la voluntad del otro sin que lo note. <strong>Qué busca dominar:</strong> la percepción, porque quien controla lo que otro cree controla lo que otro hace. <strong>Energía simbólica:</strong> la torsión de la palabra; Mercurio invertido. <strong>Desequilibrio:</strong> la inteligencia separada del amor y de la verdad. <span class="t ped">Modelo pedagógico</span></p>
+        <p><strong>Sus cuatro palancas:</strong> miedo, culpa, seducción y confusión. Susan Forward resumió las tres primeras como «niebla» (FOG: <em>fear, obligation, guilt</em>) en <em>Chantaje emocional</em> (1997). La confusión es la marca del <em>gaslighting</em>, término tomado de la obra teatral <em>Gas Light</em> (Patrick Hamilton, 1938) y estudiado como fenómeno sociológico (Sweet, 2019). <span class="t psi">Psicología</span></p>
+        <p><strong>Qué la alimenta:</strong> la tendencia humana a creer por defecto (teoría del «valor de verdad por defecto», Levine, 2014), la obediencia a la autoridad (Milgram, 1963), la presión del grupo (Asch, 1951) y el refuerzo intermitente que crea vínculos traumáticos (Dutton y Painter, 1981). <span class="t psi">Psicología</span></p>
+        <p><strong>Sus territorios:</strong> relaciones (celos, silencio punitivo), dinero (fraude, esquemas piramidales), liderazgo (control, cultura del miedo), espiritualidad (líderes que se presentan como canal exclusivo de lo divino). Ignacio de Loyola ya advertía que «el enemigo» actúa como un falso amante que quiere que todo permanezca en secreto (<em>Ejercicios espirituales</em>, §326). <span class="t hist">Histórico</span></p>
+      </div></div>
+
+      <div class="lvl"><div><div class="lnum">Nivel 3</div><div class="lname">Egregor</div></div><div>
+        <div class="chain"><span>Origen: impotencia o miedo a no ser elegido</span>→<span>Núcleo: «si controlo lo que crees, estoy a salvo»</span>→<span>Campo: la palabra, la imagen, la autoridad</span>→<span>Reproducción: secreto, repetición, aislamiento</span></div>
+        <p><strong>Individual:</strong> la persona que miente «por tu bien», que se hace la víctima para obtener, que nunca dice lo que quiere directamente. <strong>Colectivo:</strong> propaganda, desinformación, sectas. Robert J. Lifton describió ocho criterios de reforma del pensamiento, entre ellos el control del entorno, el lenguaje cargado y la doctrina por encima de la persona (<em>Thought Reform and the Psychology of Totalism</em>, 1961). Es lo más parecido a un manual del egregor manipulador. <span class="t hist">Histórico</span></p>
+      </div></div>
+
+      <div class="lvl"><div><div class="lnum">Nivel 4</div><div class="lname">La potestad y sus hijos</div></div><div>
+        <p><strong>Genealogía tradicional parcial.</strong> No hay un vicio capital «manipulación», pero Gregorio Magno reparte sus hijos: fraude, engaño y perjurio son hijas de la avaricia; la hipocresía es hija de la vanagloria (<em>Moralia</em> XXXI, 45). Proverbios 6:16–19 enumera siete cosas que Dios aborrece, entre ellas la lengua mentirosa, el testigo falso y el que siembra discordia. <span class="t hist">Histórico</span></p>
+        <p><strong>Genealogía pedagógica</strong> <span class="t ped">Modelo pedagógico</span>:</p>
+        <div class="gene">
+          <div class="branch"><h5>Rama de la palabra</h5><ul>
+            <li><b>Mentira</b>Afirmar lo falso. → Fruto: desconfianza.</li>
+            <li><b>Engaño</b>Construir una realidad falsa con verdades a medias. → Fruto: decisiones ajenas secuestradas.</li>
+            <li><b>Hipocresía</b>Mostrar una virtud que no se vive. → Fruto: doble vida, desgaste.</li>
+            <li><b>Gaslighting</b>Hacer dudar al otro de su percepción. → Fruto: confusión, pérdida de identidad.</li>
+          </ul></div>
+          <div class="branch"><h5>Rama del afecto</h5><ul>
+            <li><b>Chantaje emocional</b>Miedo, obligación y culpa como palancas. → Fruto: sumisión.</li>
+            <li><b>Victimismo instrumental</b>El sufrimiento como herramienta de control (el triángulo dramático de Karpman, 1968). → Fruto: relaciones de rescate agotadoras.</li>
+          </ul></div>
+          <div class="branch"><h5>Rama del poder</h5><ul>
+            <li><b>Dominación</b>Imponer la voluntad propia. → Fruto: miedo.</li>
+            <li><b>Abuso de autoridad</b>Usar el cargo para fines propios. → Fruto: instituciones corruptas.</li>
+            <li><b>Control</b>Vigilar, aislar, regular la vida ajena (control coercitivo, Stark, 2007). → Fruto: aislamiento.</li>
+            <li><b>Manipulación espiritual</b>Usar lo sagrado para someter. → Fruto: daño a la fe misma.</li>
+          </ul></div>
+        </div>
+      </div></div>
+
+      <div class="lvl"><div><div class="lnum">Nivel 5</div><div class="lname">Los frutos</div></div><div>
+        <div class="tbl"><table><thead><tr><th>Plano</th><th>Consecuencia</th></tr></thead><tbody>
+          <tr><td>Espiritual</td><td>Pérdida del discernimiento; la verdad (<em>emet</em>), sello de Dios según el Talmud (Shabat 55a), queda oscurecida.</td></tr>
+          <tr><td>Emocional</td><td>En quien la sufre: confusión, culpa, ansiedad. En quien la ejerce: soledad, miedo a ser descubierto.</td></tr>
+          <tr><td>Mental</td><td>Duda de la propia percepción; pensamiento estratégico permanente.</td></tr>
+          <tr><td>Relacional</td><td>Vínculos de dependencia, aislamiento, ciclos de abuso.</td></tr>
+          <tr><td>Social</td><td>Polarización, propaganda, sectas, corrupción institucional.</td></tr>
+          <tr><td>Material</td><td>Fraudes, pérdidas económicas, dependencia financiera forzada.</td></tr>
+        </tbody></table></div>
+      </div></div>
+
+      <div class="lvl"><div><div class="lnum">Nivel 6</div><div class="lname">Correspondencias</div></div><div>
+        <div class="tbl"><table><thead><tr><th>Dimensión</th><th>Correspondencia</th><th>Estatus</th></tr></thead><tbody>
+          <tr><td>Sefirot</td><td>Tiféret es la verdad: «darás verdad a Jacob, jésed a Abraham» (Miqueas 7:20). La manipulación la falsifica. Maljut es «la boca» (Tikuné Zohar, <em>Pataj Eliyahu</em>). Hod, mente y lenguaje, convertido en arma. Biná atacada por la confusión</td><td>Tiféret y Maljut: <span class="t trad">judía</span>. Hod-lenguaje: <span class="t herm">hermético</span></td></tr>
+          <tr><td>Qliphoth</td><td>Samael («el falso acusador») en Hod; Thagirion («los litigantes») en Tiféret</td><td><span class="t herm">Hermético</span> (777)</td></tr>
+          <tr><td>Planetas</td><td>Mercurio: en el <em>Poimandres</em> el alma devuelve en la segunda esfera «la maquinación de males». Saturno: en la séptima, «la mentira que acecha»</td><td><span class="t hist">Corpus Hermeticum I, 25</span></td></tr>
+          <tr><td>Signo zodiacal</td><td>Ninguno tradicional</td><td>Sin base tradicional</td></tr>
+          <tr><td>Elemento</td><td>Aire (palabra, pensamiento)</td><td><span class="t ped">Pedagógico</span></td></tr>
+          <tr><td>Letras hebreas</td><td>Pe (boca): el <em>Séfer Yetsirá</em> le asigna dominio / servidumbre. El Talmud observa que las letras de <em>shéker</em> (שקר) están juntas y se apoyan en una sola pata; las de <em>emet</em> (אמת) son la primera, la del medio y la última del alfabeto, y se apoyan firmes (Shabat 104a)</td><td><span class="t trad">Judía</span></td></tr>
+          <tr><td>Nombres divinos</td><td>Emet como sello divino (Shabat 55a); Elohim Tsevaot en Hod</td><td><span class="t trad">Judía</span></td></tr>
+          <tr><td>Ángeles</td><td>Miguel o Rafael en Hod, según la lista. Las atribuciones herméticas no coinciden entre sí</td><td><span class="t herm">Hermético</span></td></tr>
+          <tr><td>Demonología</td><td>Samael, Belial, el padre de la mentira, Druj, Gerión</td><td><span class="t hist">Histórico</span></td></tr>
+          <tr><td>Arquetipo</td><td>El Embaucador (Jung, «Sobre la psicología de la figura del trickster», 1954); el Mercurio doble de los alquimistas; la sombra del Mago</td><td><span class="t psi">Junguiana</span></td></tr>
+          <tr><td>Centro de energía</td><td>Viśuddha (garganta) como verdad de la palabra</td><td>Lectura occidental moderna</td></tr>
+        </tbody></table></div>
+      </div></div>
+
+      <div class="lvl"><div><div class="lnum">Nivel 7</div><div class="lname">Contrarrestar y transformar</div></div><div>
+        <div class="tbl"><table><thead><tr><th>Vía</th><th>Práctica</th><th>Tradición y seguridad</th></tr></thead><tbody>
+          <tr><td>Cábala</td><td>Restaurar Tiféret: la verdad como eje que equilibra el amor (Jésed) y el rigor (Guevurá). Cuidar Maljut, la boca: las leyes del habla (<em>shmirat haLashón</em>, Jafets Jaim, 1873)</td><td><span class="t trad">Judía</span> · Seguro</td></tr>
+          <tr><td>Discernimiento</td><td>Las reglas de discernimiento de espíritus de Ignacio de Loyola (§313–336); el «examen» diario. En el budismo, el habla correcta (<em>sammā vācā</em>). En el yoga, <em>satya</em> (Yoga Sūtra II, 36)</td><td><span class="t hist">Histórico</span> · Seguro</td></tr>
+          <tr><td>Alquimia espiritual</td><td><em>Separatio</em>: «separarás la tierra del fuego, lo sutil de lo denso» (<em>Tabla Esmeralda</em>). Separar lo verdadero de lo falso dentro de uno</td><td><span class="t hist">Histórico</span> · <span class="t ped">Lectura simbólica</span></td></tr>
+          <tr><td>Magia ceremonial histórica</td><td>El <em>Libro de Abramelín</em> (atribuido al s. XV; ed. Mathers, 1898) exigía meses de purificación ética antes de cualquier trato con espíritus: la tradición mágica misma pone la integridad antes del poder</td><td><span class="t hist">Histórico</span> · No se reproducen ritos</td></tr>
+          <tr><td>Psicología de la sombra</td><td>Reconocer el manipulador interior: ¿dónde obtengo lo que quiero sin pedirlo?</td><td><span class="t psi">Psicología</span></td></tr>
+          <tr><td>Psicomagia</td><td>«Los hilos de la palabra» (ver Ejercicios)</td><td>Simbólico · Seguro</td></tr>
+          <tr><td>Hábitos</td><td>Comunicación no violenta: observación, sentimiento, necesidad, petición (Rosenberg). Pedir directamente. Lista de verificación de Lifton antes de entrar en un grupo</td><td><span class="t psi">Práctica</span></td></tr>
+          <tr><td>Virtudes</td><td>Verdad, discernimiento, sabiduría, libertad, integridad, respeto</td><td>Varias</td></tr>
+        </tbody></table></div>
+        <div class="note"><b>Si eres tú quien la sufre</b>No confrontes a una persona abusiva sin apoyo. Busca un profesional o un servicio de atención a víctimas de tu país. Los ejercicios simbólicos son para después, o para acompañar, nunca para sustituir la protección.</div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PARTE V ================= -->
+<section class="part" id="p5">
+  <div class="wrap">
+    <div class="part-head"><div class="part-num">V</div><div><div class="eyebrow">Parte V</div><h2>La Cábala y la transformación de las fuerzas</h2></div></div>
+    <div class="read">
+      <h3>Dos Cábalas que no deben confundirse</h3>
+      <p>La <strong>Cábala judía</strong> nace dentro del judaísmo rabínico: el <em>Séfer Yetsirá</em> (fecha incierta, entre los siglos II y VI), el <em>Séfer haBahir</em> (Provenza, c. 1180), el Zohar (Castilla, finales del s. XIII, atribuido a Moisés de León), la escuela de Isaac Luria en Safed (s. XVI) y el jasidismo. Se estudia en hebreo, se vive a través de los mandamientos y su finalidad es el <em>tikún</em>, la reparación del mundo y la unión con Dios. <span class="t hist">Histórico</span></p>
+      <p>La <strong>Cábala hermética</strong> es una relectura cristiana y ocultista: Pico della Mirandola (1486), Reuchlin (1517), Agrippa (1533), el diagrama de Athanasius Kircher (1652) que fija la forma del Árbol con 22 senderos que usa casi todo el ocultismo, Éliphas Lévi, que une las 22 letras con los 22 arcanos del Tarot (1856), y la Orden Hermética de la Aurora Dorada (1888), que añade planetas, colores, arcángeles y qliphoth. <span class="t hist">Histórico</span></p>
+      <p>Ambas usan los mismos nombres, pero no dicen lo mismo. Cuando el documental muestra un planeta sobre una sefirá, la pantalla lo marca como hermético. Por convención se escribe <em>Cábala</em> para la judía, <em>Cábala cristiana</em> para la renacentista y <em>Qabalah</em> para la hermética.</p>
+      <h3>Del exilio de las chispas a las qliphoth</h3>
+      <p>En la Cábala luriánica, Dios se contrae (<em>tsimtsum</em>) para dejar espacio al mundo; la luz desciende a unos recipientes que no la soportan y se rompen (<em>shevirat hakelim</em>). Las chispas de luz quedan atrapadas en cáscaras, <em>kelipot</em>. El trabajo humano es liberar esas chispas: elevar lo caído. <span class="t trad">Judía cabalística</span></p>
+      <p>El <em>Tania</em> (Shneur Zalman de Liadí, 1796) distingue tres <em>kelipot</em> impuras, que relaciona con la visión de Ezequiel 1:4 (viento tempestuoso, gran nube, fuego centelleante), y una cuarta, <em>kelipat nogá</em>, «cáscara luminosa», que contiene bien y mal mezclados. Todo lo permitido, comer, ganar dinero, la sexualidad dentro del pacto, pertenece a nogá y puede elevarse o degradarse según la intención (Tania, caps. 1, 6–8). <span class="t trad">Judía jasídica</span> Ésta es la base cabalística más sólida de la tesis central del documental: <strong>la fuerza no se destruye, se eleva.</strong></p>
+      <p>El sistema de diez qliphoth con nombres propios (Thaumiel, Ghagiel, Satariel…) es otra cosa: procede de fuentes cabalísticas dispersas reorganizadas por Mathers (<em>Kabbalah Unveiled</em>, 1887), la Aurora Dorada y Crowley (<em>Liber 777</em>, 1909), y fue desarrollado como «Árbol de la Muerte» por Kenneth Grant (<em>Nightside of Eden</em>, 1977). <span class="t herm">Hermético</span></p>
+      <p>Una fuente rabínica resume el espíritu del conjunto: «Creé el impulso al mal y creé la Torá como su condimento» (Kidushín 30b). Y la Mishná ordena amar a Dios «con todo tu corazón, con tus dos impulsos» (Berajot 9:5). <span class="t trad">Judía</span></p>
+    </div>
+
+    <h3>Animación 5 · El Árbol de la Vida por capas</h3>
+    <div class="seg" role="group" aria-label="Capa del Árbol" id="treeLayers" style="margin-top:1rem">
+      <button class="btn on" data-l="jud">Tradición judía</button>
+      <button class="btn" data-l="herm">Hermética</button>
+      <button class="btn" data-l="qli">Qliphoth</button>
+      <button class="btn" data-l="ped">Las tres potestades</button>
+    </div>
+    <div class="tree-wrap">
+      <div class="tree-svg"><svg id="treeSvg" viewBox="0 0 400 660" role="group" aria-label="Árbol de la Vida interactivo: selecciona una sefirá"></svg></div>
+      <div class="sinfo" id="sInfo" aria-live="polite"></div>
+    </div>
+    <p class="small muted">Selecciona una sefirá. Cada dato lleva la etiqueta de su procedencia. Disposición del diagrama: Kircher y Aurora Dorada; la Cábala judía también usa otras disposiciones.</p>
+
+    <div class="read">
+      <h3>Las sefirot y el desequilibrio de las fuerzas</h3>
+      <p><strong>Maljut</strong> es donde todo se vuelve conducta: la cuenta bancaria, el cuerpo, la palabra dicha. Las tres potestades se reconocen aquí, en sus frutos. <strong>Yesod</strong> transmite al mundo lo que viene de arriba: imágenes, patrones y deseos. Es el lugar donde los hábitos se graban; por eso la tradición lo vincula con la sexualidad y con José, que guardó el pacto. <strong>Hod</strong> es mente y comunicación (en la lectura hermética), y en la lectura jasídica también <em>hodaá</em>, reconocimiento y gratitud. <strong>Nétsaj</strong> es el impulso que persevera; en la Qabalah hermética, Venus, el deseo y la atracción.</p>
+      <p><strong>Guevurá</strong> pone límites, juzga, disciplina. En exceso se vuelve control (manipulación) o retención (avaricia); débil, deja al deseo sin forma (lujuria). <strong>Jésed</strong> expande y da sin medida; su bloqueo es la avaricia, su exceso sin forma también puede ser disolución. <strong>Tiféret</strong> integra ambos: es la belleza, la armonía y la verdad. Es la sefirá de la conciencia que elige.</p>
+      <p><strong>Biná</strong> es el entendimiento que da estructura; el Zohar asocia a Biná el retorno (<em>teshuvá</em>), y por eso es el lugar simbólico de la transformación. <strong>Jojmá</strong> es el destello de sabiduría antes de las palabras, el discernimiento como visión. <strong>Kéter</strong>, la corona, es la voluntad primordial: ninguna potestad la alcanza, y recuperar la soberanía interior es, en este lenguaje, volver a alinear la voluntad propia con su raíz.</p>
+    </div>
+
+    <h3>Cábala Maasit: lo que sabemos y lo que no</h3>
+    <div class="read">
+      <p><strong>Qué significa.</strong> <em>Kabbalá maasit</em>, «Cábala práctica», designa la vertiente operativa de la mística judía: el uso de nombres divinos, letras, salmos y amuletos para proteger, sanar o influir. Se distingue de la <em>Kabbalá iyunit</em>, especulativa o contemplativa. <span class="t hist">Histórico</span></p>
+      <p><strong>Antecedentes.</strong> Literatura de los <em>Hejalot</em> (palacios celestes) y el <em>Séfer haRazim</em> (Antigüedad tardía, reconstruido por Margalioth en 1966); los cuencos de conjuro arameos de Babilonia (ss. V–VII), muchos contra Lilit; los amuletos de la Guenizá de El Cairo; los Jasidé Ashkenaz (Eleazar de Worms, s. XIII); el <em>Shimush Tehilim</em> (uso mágico de los Salmos); el <em>Séfer Raziel haMalaj</em> (impreso en 1701); los <em>baalé shem</em>, «maestros del Nombre», como el propio Baal Shem Tov. <span class="t hist">Histórico</span></p>
+      <p><strong>Relación con la ley judía.</strong> La Mishná prohíbe la hechicería (Sanedrín 7:11), pero el Talmud distingue prácticas: permite llevar en Shabat un «amuleto probado» (<em>kamea mumjé</em>, Shabat 61a–b) y narra que dos sabios creaban un ternero estudiando las «leyes de la formación» (Sanedrín 65b). Maimónides se opuso con firmeza al uso mágico de los nombres (<em>Guía de perplejos</em> I, 61–62; Hiljot Avodá Zará 11:12). Jaim Vital y la tradición posterior advierten que, sin la pureza ritual del Templo, la Cábala práctica no debe ejercerse. <span class="t trad">Judía</span></p>
+      <p><strong>Diferencias con la magia ceremonial occidental.</strong> Los grimorios salomónicos (la <em>Clavícula de Salomón</em>, el <em>Lemegeton</em> del s. XVII) toman nombres hebreos y los insertan en un marco cristiano de invocación y mando de espíritus. Eso no es Cábala judía. La Goecia no es Cábala Maasit, aunque comparta nombres. <span class="t hist">Histórico</span></p>
+      <p><strong>Límites del conocimiento.</strong> Buena parte de la Cábala práctica se transmitió en manuscritos privados y de forma oral; muchos textos impresos son tardíos o de atribución dudosa. Por eso este documental no reproduce fórmulas de amuletos ni inventa rituales. Muestra objetos documentados (amuletos de parto con Sanoi, Sansanoi y Semangelof, cuencos de conjuro, mezuzot) y explica su contexto.</p>
+    </div>
+
+    <h3>Los 72 nombres de Dios</h3>
+    <div class="read">
+      <p>Éxodo 14:19, 20 y 21 tienen cada uno 72 letras en hebreo. Si se escribe el primero en orden, el segundo al revés y el tercero en orden, y se leen en columna, salen 72 tríadas de letras: <span class="heb">והו</span>, <span class="heb">ילי</span>, <span class="heb">סיט</span>… Es el <em>Shem haMeforash</em>, el Nombre explícito. Rashi lo menciona al comentar Sucá 45a; Abraham Abulafia (s. XIII) lo usó en técnicas de meditación con letras. <span class="t trad">Judía</span></p>
+      <p>La Cábala cristiana asoció a cada tríada un ángel (Reuchlin, 1517; Kircher, 1652–54) y Lenain (<em>La science cabalistique</em>, 1823) les asignó grados del zodiaco y versículos de salmos. La lectura de «un nombre para cada problema» es moderna (Kabbalah Centre, 2003). <span class="t herm">Hermético / moderno</span></p>
+      <p><strong>Decisión editorial:</strong> no existe asociación tradicional entre un nombre concreto y la avaricia, la lujuria o la manipulación, así que el documental no la inventa. Presenta los 72 nombres como práctica contemplativa: mirar las letras, respirar, recordar el paso del mar como imagen de lo imposible que se abre.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PARTE VI ================= -->
+<section class="part" id="p6">
+  <div class="wrap">
+    <div class="part-head"><div class="part-num">VI</div><div><div class="eyebrow">Parte VI</div><h2>Psicología profunda, neurociencia y psicomagia</h2></div></div>
+    <div class="defs">
+      <div><h4>La sombra</h4><p>Lo que el yo no reconoce como propio y por eso proyecta en otros. Jung: la sombra no se elimina, se integra; quien la niega es gobernado por ella (<em>Aion</em>, 1951).</p><span class="t psi">Jung</span></div>
+      <div><h4>Arquetipos</h4><p>Formas universales que organizan la experiencia. Avaricia, lujuria y manipulación pueden leerse como sombras de tres arquetipos sanos: el que provee, el amante, el sabio.</p><span class="t psi">Jung</span> <span class="t ped">Lectura</span></div>
+      <div><h4>Inconsciente individual y colectivo</h4><p>El primero guarda lo reprimido de la propia historia; el segundo, las formas heredadas de la especie. El egregor sería un estrato intermedio: el inconsciente de un grupo.</p><span class="t psi">Jung</span> <span class="t ped">Hipótesis</span></div>
+      <div><h4>Proyección</h4><p>Atribuir a otro lo propio. Quien manipula sospecha que todos manipulan; quien acapara cree que todos quieren quitarle algo.</p><span class="t psi">Freud, Jung</span></div>
+      <div><h4>Compulsión a la repetición</h4><p>Repetir lo doloroso en lugar de recordarlo (Freud, «Recordar, repetir y reelaborar», 1914; <em>Más allá del principio del placer</em>, 1920). Es la forma psicológica de la «reproducción» del egregor.</p><span class="t psi">Freud</span></div>
+      <div><h4>Mecanismos de defensa</h4><p>Negación, racionalización, proyección, sublimación (Anna Freud, 1936). La sublimación es el puente con la alquimia: la energía cambia de destino.</p><span class="t psi">A. Freud</span></div>
+    </div>
+
+    <h3>Mecanismos que permiten reconocerlas en la vida cotidiana</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Mecanismo</th><th>Qué hace</th><th>Potestad</th><th>Referencia</th></tr></thead>
+      <tbody>
+        <tr><td>Aversión a la pérdida</td><td>Perder duele el doble de lo que alegra ganar</td><td>Avaricia</td><td>Kahneman y Tversky, 1979</td></tr>
+        <tr><td>Mentalidad de escasez</td><td>Túnel atencional ante la falta</td><td>Avaricia</td><td>Mullainathan y Shafir, 2013</td></tr>
+        <tr><td>Cinta hedónica</td><td>Adaptación rápida a lo conseguido</td><td>Avaricia, lujuria</td><td>Brickman y Campbell, 1971</td></tr>
+        <tr><td>Querer frente a gustar</td><td>La dopamina impulsa el deseo, no el placer</td><td>Lujuria</td><td>Berridge y Robinson, 1998</td></tr>
+        <tr><td>Error de predicción de recompensa</td><td>Lo inesperado engancha más</td><td>Lujuria</td><td>Schultz, Dayan y Montague, 1997</td></tr>
+        <tr><td>Estímulos supranormales</td><td>Versiones exageradas capturan el instinto</td><td>Lujuria</td><td>Tinbergen; Barrett, 2010</td></tr>
+        <tr><td>Verdad ilusoria</td><td>Lo repetido parece cierto</td><td>Manipulación, egregor</td><td>Hasher et al., 1977</td></tr>
+        <tr><td>Obediencia a la autoridad</td><td>Personas comunes obedecen órdenes dañinas</td><td>Manipulación</td><td>Milgram, 1963</td></tr>
+        <tr><td>Conformidad</td><td>Negamos lo que vemos si el grupo dice otra cosa</td><td>Manipulación, egregor</td><td>Asch, 1951</td></tr>
+        <tr><td>Vínculo traumático</td><td>El refuerzo intermitente ata a quien daña</td><td>Manipulación, lujuria</td><td>Dutton y Painter, 1981</td></tr>
+        <tr><td>Hábito</td><td>Señal → rutina → recompensa; se automatiza en semanas o meses</td><td>Las tres</td><td>Wood y Neal, 2007; Lally et al., 2010</td></tr>
+        <tr><td>Contagio emocional</td><td>Las emociones se transmiten entre personas</td><td>Egregor</td><td>Hatfield et al., 1994</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="read">
+      <h3>La psicomagia de Alejandro Jodorowsky</h3>
+      <p>Jodorowsky la presentó en <em>Psicomagia</em> (1995) y la sistematizó en <em>Manual de psicomagia</em> (2009). Parte de una idea: el inconsciente entiende el lenguaje de los actos y los símbolos mejor que el de los razonamientos. Un <strong>acto psicomágico</strong> es una acción concreta, real y simbólica, diseñada para una persona, que representa en el mundo físico una decisión interior. Suele tener tres tiempos: preparación, acto y cierre (enterrar, entregar, agradecer). <span class="t hist">Histórico</span></p>
+      <p>Trabaja con asociaciones emocionales: un objeto representa a una persona, un gesto representa una ruptura o una reconciliación. Su valor, desde fuera de la propia psicomagia, se apoya en lo que la investigación dice de los rituales: actos con estructura y significado pueden reducir la ansiedad y ayudar a cerrar procesos (Norton y Gino, 2014; Hobson et al., 2018). <span class="t psi">Evidencia sobre rituales, no sobre psicomagia</span> La psicomagia no tiene validación clínica y ha recibido críticas; aquí se usa como enfoque artístico y simbólico.</p>
+      <div class="tbl"><table>
+        <thead><tr><th></th><th>Acto simbólico</th><th>Ritual espiritual</th><th>Tratamiento psicológico</th></tr></thead>
+        <tbody>
+          <tr><td>Marco</td><td>Personal, artístico</td><td>Una tradición y su comunidad</td><td>Clínico, con un profesional</td></tr>
+          <tr><td>Supuesto</td><td>El inconsciente responde al símbolo</td><td>Hay una realidad trascendente que responde</td><td>Mecanismos psicológicos verificables</td></tr>
+          <tr><td>Promete</td><td>Representar una decisión</td><td>Lo que cada tradición enseña</td><td>Objetivos terapéuticos evaluables</td></tr>
+          <tr><td>Cuándo no basta</td><td>Ante compulsión, trauma, abuso</td><td>Ante problemas clínicos</td><td>—</td></tr>
+        </tbody>
+      </table></div>
+      <p>Los ejercicios psicomágicos de cada potestad están en la sección <a href="#ejercicios">Ejercicios</a>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PARTE VII ================= -->
+<section class="part" id="p7">
+  <div class="wrap">
+    <div class="part-head"><div class="part-num">VII</div><div><div class="eyebrow">Parte VII</div><h2>Guion, storyboard y experiencia audiovisual</h2></div></div>
+    <div class="read">
+      <p><strong>Estructura:</strong> cinco episodios. Cada episodio de potestad sigue las siete capas en el mismo orden, para que el espectador aprenda la gramática y la reconozca después en su propia vida.</p>
+      <p><strong>Lenguaje visual:</strong> negro profundo, luz dorada lateral, polvo en suspensión, pergamino, piedra. Las figuras arquetípicas nunca muestran rostro: son velos, vacíos y geometría. Las escenas dramatizadas se ruedan con luz natural y cámara en mano, en contraste con la quietud de las animaciones. Música: drones graves, voz humana sin palabras, cuerdas lentas. Narración pausada, en primera persona del plural.</p>
+      <p><strong>Producción 3D recomendada:</strong> Blender (Geometry Nodes) o Houdini para partículas del egregor y ramificaciones; Unreal Engine para la arquitectura sagrada en tiempo real; letras hebreas como mallas grabadas en piedra con luz volumétrica. Las animáticas interactivas de esta página son la referencia de movimiento y composición.</p>
+    </div>
+
+    <h3>Guion · Prólogo (episodio 0, apertura)</h3>
+    <div class="script">
+      <div class="dir">Negro. Sonido: un latido grave y lejano. Polvo dorado aparece en un haz de luz.</div>
+      <p class="vo">Hay fuerzas que no vemos y que, sin embargo, deciden por nosotros.</p>
+      <div class="dir">Una mano abre un manuscrito. Letras hebreas emergen del papel y flotan.</div>
+      <p class="vo">Los antiguos las llamaron potestades, principados, espíritus. Los cabalistas hablaron de cáscaras que envuelven la luz. Los psicólogos, de sombras y complejos. Los neurocientíficos, de circuitos de recompensa.</p>
+      <div class="dir">Plano cenital de una ciudad de noche. Cada ventana encendida emite un hilo de luz que sube.</div>
+      <p class="vo">Quizá todos describen lo mismo desde lugares distintos. Quizá no. Este viaje no pretende decidirlo por ti. Pretende darte un mapa.</p>
+      <div class="dir">Los hilos convergen sobre la ciudad en una forma lenta, inmensa, sin rostro.</div>
+      <p class="vo">Vamos a estudiar tres fuerzas: el deseo de poseer, el deseo de satisfacción y el deseo de dominar la voluntad de otros. Vamos a ver cómo nacen, cómo se alimentan, qué hijos engendran y qué frutos dejan.</p>
+      <div class="dir">La forma se detiene. Una sola ventana se apaga. Un hilo deja de subir.</div>
+      <p class="vo">Y vamos a descubrir algo más importante. Todo lo que tiene estructura puede transformarse. Ninguna potestad gobierna a quien la ve con claridad.</p>
+      <div class="dir">Título: LAS POTESTADES INVISIBLES.</div>
+    </div>
+
+    <div id="boards"></div>
+
+    <h3>Escenas dramatizadas</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Potestad</th><th>Escena</th><th>Situación</th><th>Giro de transformación</th></tr></thead>
+      <tbody>
+        <tr><td>Avaricia</td><td>«La contraseña»</td><td>Elena, fundadora de una pequeña empresa, guarda sola todos los accesos y la información clave. No duerme. Su equipo no puede crecer.</td><td>Una noche, enferma, tiene que entregar las claves. El equipo responde. Ella descubre que lo que retenía era miedo, no control.</td></tr>
+        <tr><td>Avaricia</td><td>«La herencia»</td><td>Tres hermanos se reparten la casa de su madre. Discuten por una mesa sin valor.</td><td>La menor recuerda lo que la madre hacía con esa mesa: dar de comer a quien llegara. Ofrece la mesa al hermano que más la desea.</td></tr>
+        <tr><td>Avaricia</td><td>«El estante vacío» (colectiva)</td><td>Supermercado, marzo de 2020. Carritos llenos de papel higiénico.</td><td>Una mujer mayor no alcanza nada. Un joven le da la mitad de lo suyo. La cámara se queda en el gesto.</td></tr>
+        <tr><td>Lujuria</td><td>«Las tres de la madrugada»</td><td>Tomás desliza perfiles en una aplicación. La luz azul en su cara. Cada coincidencia, un destello; luego nada.</td><td>Deja el teléfono en otra habitación. Sale al balcón. Escribe a un amigo con quien no habla hace un año.</td></tr>
+        <tr><td>Lujuria</td><td>«El espejo»</td><td>Mara publica una foto y mira el contador de reacciones cada pocos minutos. Su ánimo sube y baja con el número.</td><td>Borra la foto. Pinta por primera vez en años. No la publica.</td></tr>
+        <tr><td>Lujuria</td><td>«Ciudad de neón» (colectiva)</td><td>Montaje: publicidad, pantallas, cuerpos fragmentados. El egregor de la atención.</td><td>Un plano de una pareja mayor que se toma de la mano en un banco. Sin música.</td></tr>
+        <tr><td>Manipulación</td><td>«La cena»</td><td>Julia recuerda una discusión; su pareja insiste en que nunca ocurrió. Ella duda de su memoria.</td><td>Julia empieza a escribir un diario de hechos. Habla con una amiga. Por primera vez dice: «Sé lo que vi».</td></tr>
+        <tr><td>Manipulación</td><td>«El maestro»</td><td>Un grupo de meditación. El líder decide con quién puede hablar cada miembro «por su evolución».</td><td>Un miembro lee los criterios de Lifton y reconoce el patrón. Sale del grupo, acompañado.</td></tr>
+        <tr><td>Manipulación</td><td>«La oficina»</td><td>Un jefe usa la culpa: «después de todo lo que hice por ti».</td><td>Andrés responde con una frase clara, sin atacar: «Te agradezco lo que hiciste. Mi respuesta sigue siendo no».</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<!-- ================= GUION EP 1 ================= -->
+<section class="part" id="ep1">
+  <div class="wrap">
+    <div class="part-head"><div class="part-num">1</div><div><div class="eyebrow">Guion completo · Episodio 1 · 32 min</div><h2>Mammón: el deseo de poseer</h2></div></div>
+    <div class="read">
+      <p class="lede">¿En qué confías cuando tienes miedo?</p>
+      <p><strong>Tesis del episodio.</strong> La avaricia no es amor al dinero. Es miedo a no tener suficiente que se disfraza de seguridad. Nace de una confianza mal colocada y se transforma cuando esa confianza cambia de lugar: del objeto que se retiene al flujo que se comparte.</p>
+      <p><strong>Convenciones.</strong> <em>NARRADOR</em>: voz en off, pausada, primera persona del plural. Las etiquetas de estatus (Histórico, Tradición, Hermético, Psicología, Modelo pedagógico) aparecen como sobreimpresión discreta en la esquina inferior izquierda cada vez que se afirma algo. Duración de narración estimada a 120 palabras por minuto, con silencios largos.</p>
+    </div>
+    <div class="cast">
+      <div><b>Elena, 44</b>Fundadora de una pequeña empresa de diseño. Lleva sola todas las cuentas y contraseñas. Hija de una familia que lo perdió todo en una crisis.</div>
+      <div><b>Marco, 29</b>Diseñador de su equipo. Leal, cansado de pedir permiso para todo.</div>
+      <div><b>Lucía, Raúl y Teresa</b>Tres hermanos de entre 38 y 52 años que vacían la casa de su madre.</div>
+      <div><b>Doña Pilar, 78, e Iván, 22</b>Desconocidos en un supermercado, marzo de 2020.</div>
+    </div>
+
+    <div class="blk"><h3>Apertura en frío · «El estante vacío»</h3><span class="tc">00:00 – 02:40</span></div>
+    <div class="script">
+      <div class="dir">Negro. Sonido: el pitido de un escáner de caja, repetido, cada vez más rápido.</div>
+      <div class="dir">INT. SUPERMERCADO · DÍA. Cámara en mano. Fluorescentes. Carritos desbordados de papel higiénico, arroz, latas. Nadie se mira.</div>
+      <div class="sup">Marzo de 2020</div>
+      <div class="dir">DOÑA PILAR, con un carrito casi vacío, se detiene ante un estante desnudo. Sólo queda una etiqueta de precio. La toca.</div>
+      <div class="dir">IVÁN, a su lado, lleva doce paquetes. Los mira. La mira a ella.</div>
+      <div class="dlg"><span class="who">Doña Pilar</span><span class="line"><i>(sin dirigirse a nadie)</i> Mi madre guardaba azúcar debajo de la cama. Por si volvía la guerra.</span></div>
+      <div class="dir">Iván duda. Saca seis paquetes de su carrito y los pone en el de ella. No dicen nada. Ella le toca el brazo. La cámara se queda en ese gesto.</div>
+      <div class="dir">Corte seco a negro. Silencio total durante dos segundos.</div>
+      <p class="vo">Nadie en ese supermercado era malvado. Tenían miedo. Y el miedo, repetido por miles de personas a la vez, se convirtió en una fuerza que nadie había decidido crear.</p>
+      <div class="dir">Polvo dorado en un haz de luz. Una moneda antigua gira en el aire, lentísima.</div>
+      <p class="vo">Hace dos mil años esa fuerza ya tenía un nombre.</p>
+      <div class="dir">Título grabado en piedra, iluminado desde abajo:</div>
+      <div class="sup">LAS POTESTADES INVISIBLES · EPISODIO 1 · MAMMÓN: EL DESEO DE POSEER</div>
+    </div>
+
+    <div class="blk"><h3>Bloque 1 · El nombre de lo que se confía</h3><span class="tc">02:40 – 07:00</span></div>
+    <div class="script">
+      <div class="dir">Pergamino arameo en macro. Una pluma traza מָמוֹנָא. La tinta brilla como metal fundido.</div>
+      <p class="vo">Mammón. La palabra es aramea, la lengua que se hablaba en Galilea en tiempos de Jesús. Significa, sencillamente, riqueza.</p>
+      <div class="sup">Histórico · arameo māmōnā</div>
+      <p class="vo">En el hebreo de los rabinos, <em>mamón</em> no tenía nada de demoníaco. Era el dinero de todos los días. Los sabios enseñaban: «Que el dinero de tu prójimo te sea tan querido como el tuyo».</p>
+      <div class="sup">Tradición judía · Pirké Avot 2:12</div>
+      <div class="dir">Transición: la palabra se separa en sus letras. Una raíz de tres consonantes, א־מ־ן, se ilumina debajo.</div>
+      <p class="vo">Algunos filólogos proponen que Mammón viene de la raíz <em>a-m-n</em>. La misma de <em>emuná</em>, fe. La misma de amén. Si tienen razón, Mammón significa «aquello en lo que uno se apoya». Aquello en lo que se confía.</p>
+      <div class="sup">Histórico · hipótesis etimológica, no consenso</div>
+      <div class="dir">Silencio. La raíz brilla un momento más y se apaga.</div>
+      <p class="vo">Por eso, cuando Jesús dice «no podéis servir a Dios y a Mammón», no está hablando de monedas. Está hablando de confianza. De dónde ponemos el peso de nuestra vida cuando tenemos miedo.</p>
+      <div class="sup">Mateo 6:24 · Lucas 16:13</div>
+      <div class="dir">INT. OFICINA DE ELENA · NOCHE. Pantallas encendidas. Elena, sola, revisa la cuenta bancaria. Cierra. La vuelve a abrir. Treinta segundos después, otra vez.</div>
+      <p class="vo">La pregunta de este episodio es muy simple. ¿En qué confías cuando tienes miedo?</p>
+    </div>
+
+    <div class="blk"><h3>Bloque 2 · Las caras de la avaricia</h3><span class="tc">07:00 – 11:00</span></div>
+    <div class="script">
+      <div class="dir">Biblioteca monástica en penumbra. Una mano pasa las páginas de un códice griego. Ocho palabras escritas en círculo.</div>
+      <p class="vo">En el siglo cuarto, un monje del desierto egipcio, Evagrio Póntico, hizo un mapa de los pensamientos que alejan al alma de Dios. Los llamó <em>logismoi</em>. Uno de ellos era la <em>philargyría</em>: el amor a la plata.</p>
+      <div class="sup">Histórico · Evagrio, Tratado práctico</div>
+      <p class="vo">Dos siglos después, el papa Gregorio Magno convirtió esa lista en los siete pecados capitales. Y la avaricia ocupó su lugar entre ellos.</p>
+      <div class="dir">Ilustración de Gustave Doré para el Infierno, animada con parallax: dos multitudes empujan enormes pesos en direcciones opuestas y chocan.</div>
+      <p class="vo">Dante la vio así: los avaros y los derrochadores empujando piedras con el pecho, chocando eternamente, gritándose «¿por qué guardas?», «¿por qué tiras?». Dos excesos que se necesitan mutuamente.</p>
+      <div class="sup">Histórico · Dante, Infierno VII</div>
+      <p class="vo">En 1589, el teólogo alemán Peter Binsfeld asignó a cada pecado un príncipe del infierno. A la avaricia le correspondió Mammón. La palabra aramea que significaba riqueza se había convertido en un demonio.</p>
+      <div class="sup">Histórico · Binsfeld, 1589</div>
+      <div class="dir">Montaje rápido, cada imagen con su etiqueta de tradición:</div>
+      <div class="dir">· Fuego zoroástrico. Una sombra femenina insaciable.</div>
+      <p class="vo">En la antigua Persia, Āz: la codicia que nunca se llena.</p>
+      <div class="dir">· Caligrafía árabe de la sura 102.</div>
+      <p class="vo">El Corán advierte: «La rivalidad en acumular os distrae, hasta que visitáis las tumbas».</p>
+      <div class="dir">· Manuscrito sánscrito de la Bhagavad Gītā.</div>
+      <p class="vo">En la Gītā, Krishna nombra tres puertas que destruyen el alma: el deseo, la ira y la codicia, <em>lobha</em>.</p>
+      <div class="dir">· Hojas de palma con escritura pali.</div>
+      <p class="vo">Y el Buda habló de cinco formas de mezquindad. Una de ellas es la mezquindad del conocimiento: guardar para uno lo que sabe.</p>
+      <div class="sup">Corán 102 · Bhagavad Gītā 16:21 · Aṅguttara Nikāya 5.254</div>
+      <div class="dir">Todas las imágenes se funden en una sola luz ocre.</div>
+      <p class="vo">Culturas que nunca se conocieron describieron la misma fuerza. No con el mismo nombre. No con la misma teología. Pero sí con el mismo rostro: un hambre que crece al ser alimentada.</p>
+    </div>
+
+    <div class="blk"><h3>Bloque 3 · La potestad</h3><span class="tc">11:00 – 14:30</span></div>
+    <div class="script">
+      <div class="dir">ANIMACIÓN 2. Una nave de piedra infinita. En el centro, una figura velada de tres metros, tela ocre que cae como metal líquido. No tiene rostro: sólo un óvalo de negro absoluto. Mira hacia abajo. Bajo sus pies, una brasa late.</div>
+      <p class="vo">Si pudiéramos ver esta fuerza, quizá tendría esta forma. No es un monstruo. Es algo más inquietante: algo que parece protegernos.</p>
+      <div class="sup">Representación simbólica · Modelo pedagógico</div>
+      <p class="vo">Su deseo central es uno: estar a salvo. Y su estrategia también es una: retener.</p>
+      <div class="dir">La cámara baja hacia la brasa. Las letras «MIEDO A LA ESCASEZ» se forman dentro del fuego.</div>
+      <p class="vo">Su raíz no es la riqueza. Es el miedo. El miedo a que no haya suficiente: dinero, amor, tiempo, reconocimiento.</p>
+      <div class="dir">Transición a una visualización científica sobria: una balanza de luz. A un lado, una moneda ganada. Al otro, una moneda perdida, que pesa el doble.</div>
+      <p class="vo">La psicología lo ha medido. En 1979, Daniel Kahneman y Amos Tversky mostraron que una pérdida duele aproximadamente el doble de lo que alegra una ganancia del mismo tamaño.</p>
+      <div class="sup">Psicología · aversión a la pérdida, Kahneman y Tversky, 1979</div>
+      <div class="dir">La imagen se estrecha en un túnel: todo lo que queda fuera se oscurece.</div>
+      <p class="vo">Y cuando sentimos escasez, la mente se estrecha en un túnel. Vemos sólo lo que falta. Todo lo demás desaparece: las personas, el sentido, incluso la posibilidad de disfrutar lo que ya tenemos.</p>
+      <div class="sup">Psicología · Mullainathan y Shafir, 2013</div>
+      <div class="dir">De vuelta a la figura. Su tela se tensa hacia dentro, como si se contrajera.</div>
+      <p class="vo">La energía de esta potestad es la contracción. Aquello que debería circular, se detiene. Aquello que debería darse, se guarda. Y lo que se guarda, como el agua estancada, deja de dar vida.</p>
+    </div>
+
+    <div class="blk"><h3>Bloque 4 · El egregor de la escasez</h3><span class="tc">14:30 – 18:30</span></div>
+    <div class="script">
+      <div class="dir">INT. OFICINA DE ELENA · DÍA. Reunión de equipo. Marco espera junto a la puerta.</div>
+      <div class="dlg"><span class="who">Marco</span><span class="line">Elena, el cliente necesita los archivos hoy. Si me das acceso al servidor, lo envío yo.</span></div>
+      <div class="dlg"><span class="who">Elena</span><span class="line">Lo hago yo esta noche.</span></div>
+      <div class="dlg"><span class="who">Marco</span><span class="line">Llevas tres semanas haciéndolo todo «esta noche».</span></div>
+      <div class="dlg"><span class="who">Elena</span><span class="line"><i>(sin levantar la vista)</i> Si algo sale mal, la que lo pierde todo soy yo.</span></div>
+      <div class="dir">Marco sale. Elena se queda sola. Abre un cajón: dentro, una libreta con todas las contraseñas escritas a mano. Debajo, una foto antigua de una tienda con la persiana bajada y un cartel: «Cerrado».</div>
+      <p class="vo">Elena no guarda dinero. Guarda control. Guarda información. Guarda la sensación de que nadie podrá quitarle nada otra vez.</p>
+      <div class="dir">ANIMACIÓN 1, versión ocre. Una ciudad vista desde arriba. De cada ventana sube un hilo de luz: un pensamiento. «No hay suficiente.» «Guárdalo.» «Por si acaso.» Los hilos convergen en un núcleo que crece.</div>
+      <p class="vo">Ahora imaginemos ese mismo miedo multiplicado por millones de personas.</p>
+      <p class="vo">El ocultismo moderno tiene una palabra para esto: egregor. Una fuerza colectiva que nace de pensamientos, emociones y actos repetidos por muchos, y que después actúa sobre quienes la crearon.</p>
+      <div class="sup">Hermético · concepto de egregor (s. XIX–XX). No es un fenómeno comprobado científicamente</div>
+      <div class="dir">El núcleo emite líneas de vuelta hacia las ventanas. Las ventanas tocadas se tiñen de ocre y emiten más hilos.</div>
+      <p class="vo">Fijémonos en el mecanismo. El miedo produce acaparamiento. El acaparamiento produce escasez real. Y la escasez confirma el miedo. El círculo se alimenta solo.</p>
+      <p class="vo">Lo vimos en marzo de 2020. Lo vimos en cada burbuja financiera de la historia. Ningún individuo lo decide; todos lo sostienen.</p>
+      <div class="sup">Análogo psicosocial · contagio emocional (Hatfield et al., 1994) · normas sociales</div>
+      <div class="dir">Primer plano de la ciudad. Una sola ventana deja de emitir. El hilo se corta.</div>
+      <p class="vo">Pero un egregor tiene una debilidad: depende de que lo alimentemos. Cada persona que deja de darle su miedo, su atención y su repetición, le retira una parte de su fuerza.</p>
+    </div>
+
+    <div class="blk"><h3>Bloque 5 · Los hijos y los frutos</h3><span class="tc">18:30 – 23:00</span></div>
+    <div class="script">
+      <div class="dir">ANIMACIÓN 3. La figura ocre extiende ramas desde su base, lentas como raíces de un árbol que crece hacia abajo. Al final de cada una se enciende un nombre.</div>
+      <p class="vo">Toda potestad tiene hijos. La tradición lo sabía. Gregorio Magno enumeró las hijas de la avaricia: la traición, el fraude, el engaño, el perjurio, la inquietud, la violencia y la dureza de corazón contra la misericordia.</p>
+      <div class="sup">Histórico · Gregorio Magno, Moralia XXXI, 45 · Tomás de Aquino, S. Th. II-II q.118 a.8</div>
+      <p class="vo">Detengámonos en tres de esas palabras: fraude, engaño, perjurio. Hace catorce siglos ya se intuía que la mentira suele nacer de la codicia. Volveremos sobre esto en el episodio tres.</p>
+      <div class="dir">Las ramas se reorganizan en tres grupos, con los nombres de la clasificación pedagógica.</div>
+      <p class="vo">Para este documental hemos ordenado sus manifestaciones en tres ramas. No es una genealogía tradicional; es un mapa para reconocerlas.</p>
+      <div class="sup">Modelo pedagógico · clasificación propia</div>
+      <p class="vo">La rama de la retención: la tacañería, el acaparamiento, el apego, el miedo a perder. La rama de la expansión: la codicia, el materialismo. Y la rama que toca a los demás: el egoísmo, la envidia, la explotación.</p>
+      <div class="dir">ANIMACIÓN 4. Bajo cada rama cuelga un fruto oscuro. Al acercarse la cámara, cada fruto se abre en una escena breve, de tres segundos: una persona que no duerme; un estante lleno de cajas sin abrir; dos amigos que ya no se hablan; una fábrica en penumbra.</div>
+      <p class="vo">Y cada rama da frutos. Ansiedad. Estancamiento. Soledad. Injusticia.</p>
+      <div class="dir">INT. CASA FAMILIAR · DÍA. Cajas de mudanza. Luz polvorienta. LUCÍA, RAÚL y TERESA alrededor de una mesa de madera vieja, rayada.</div>
+      <div class="dlg"><span class="who">Raúl</span><span class="line">La mesa me la llevo yo. Yo fui el que la arregló.</span></div>
+      <div class="dlg"><span class="who">Teresa</span><span class="line">Tú arreglaste una pata. Yo la cuidé diez años.</span></div>
+      <div class="dlg"><span class="who">Raúl</span><span class="line">Esto no es por la mesa.</span></div>
+      <div class="dlg"><span class="who">Teresa</span><span class="line">No. Nunca es por la mesa.</span></div>
+      <div class="dir">Silencio. LUCÍA, la menor, pasa la mano por las rayas de la madera.</div>
+      <div class="dlg"><span class="who">Lucía</span><span class="line">¿Os acordáis de quién se sentaba aquí? El cartero. La vecina del tercero cuando se quedó viuda. Aquel chico que pedía en la iglesia. Mamá ponía un plato más y ya está.</span></div>
+      <div class="dir">Raúl baja la mirada. Teresa se sienta.</div>
+      <div class="dlg"><span class="who">Lucía</span><span class="line">Esta mesa nunca fue de nadie. Por eso era de todos.</span></div>
+      <div class="dir">Fundido a la figura ocre. Una de sus ramas, la de la envidia, parpadea y pierde brillo.</div>
+      <p class="vo">La avaricia no habita sólo en el dinero. Habita en las herencias. En las relaciones: cuando queremos poseer a una pareja, a un hijo, a un amigo. Habita en el conocimiento: cuando no enseñamos para no ser reemplazados.</p>
+      <div class="dir">Celda carmelita. Rosarios, estampas, libros devocionales amontonados sobre un catre.</div>
+      <p class="vo">Y habita incluso en la espiritualidad. San Juan de la Cruz describió a los principiantes que acumulan rosarios, libros y consuelos espirituales, y llamó a eso avaricia espiritual. Se puede coleccionar lo sagrado como se coleccionan monedas.</p>
+      <div class="sup">Histórico · Juan de la Cruz, Noche oscura I, 3</div>
+    </div>
+
+    <div class="blk"><h3>Bloque 6 · La avaricia en el Árbol de la Vida</h3><span class="tc">23:00 – 26:30</span></div>
+    <div class="script">
+      <div class="dir">ANIMACIÓN 5. En la oscuridad se enciende, esfera a esfera, el Árbol de la Vida tallado en piedra negra con vetas doradas. Sobre la pantalla, discreta, la capa activa: «Tradición judía».</div>
+      <p class="vo">La Cábala judía describe el mundo como un flujo. La luz desciende desde lo más alto a través de diez cualidades, las sefirot, hasta llegar a nuestro mundo.</p>
+      <div class="sup">Tradición judía · Cábala</div>
+      <div class="dir">La esfera derecha central, Jésed, se enciende en dorado y derrama luz hacia abajo. La izquierda, Guevurá, se enciende en rojo y la contiene.</div>
+      <p class="vo">A la derecha, Jésed: la generosidad, el amor que da sin medida. La tradición la asocia con Abraham, que abría su tienda por los cuatro lados para recibir a los viajeros. A la izquierda, Guevurá: el límite, la contención, la capacidad de decir «basta».</p>
+      <p class="vo">Las dos son necesarias. Un río sin orillas se convierte en pantano. Unas orillas sin río, en un cauce seco.</p>
+      <div class="dir">El flujo de Jésed se estrecha. Guevurá crece, se oscurece, cierra el paso. La luz se acumula sin bajar.</div>
+      <p class="vo">Podemos leer la avaricia como un desequilibrio entre las dos: el límite que crece hasta asfixiar al don. La luz que llega, pero ya no pasa.</p>
+      <div class="sup">Modelo pedagógico · sobre la simbología judía de Jésed y Guevurá</div>
+      <p class="vo">En el siglo veinte, el cabalista Yehuda Ashlag lo formuló con precisión: el ser humano está hecho de deseo de recibir. El problema no es recibir. El problema es recibir sólo para uno mismo. La transformación es aprender a recibir para poder dar.</p>
+      <div class="sup">Tradición judía · Yehuda Ashlag</div>
+      <div class="dir">Dos letras hebreas de piedra aparecen, una persiguiendo a la otra: ג corre hacia ד.</div>
+      <p class="vo">El Talmud cuenta un pequeño secreto del alfabeto. La letra guímel tiene una pierna adelantada, como alguien que corre. Corre hacia la letra siguiente, dálet. Guímel, dálet: <em>gomel dalim</em>, «sé generoso con los pobres». Y el antiquísimo Séfer Yetsirá asigna a guímel el par riqueza y pobreza.</p>
+      <div class="sup">Tradición judía · Shabat 104a · Séfer Yetsirá 4 (versión del Gra)</div>
+      <div class="dir">La capa del Árbol cambia. Sobre la pantalla: «Capa hermética · sistemas occidentales posteriores». Los colores pasan a planetarios; Júpiter aparece sobre Jésed.</div>
+      <p class="vo">Otra tradición, la hermética, cuenta que el alma, al ascender después de la muerte, atraviesa siete esferas y devuelve en cada una lo que no era suyo. En la sexta, la de Júpiter, entrega «la codicia de riquezas».</p>
+      <div class="sup">Histórico · Corpus Hermeticum I (Poimandres), 25 · siglos II–III</div>
+      <p class="vo">Esta correspondencia pertenece al hermetismo, no a la Cábala judía. Las mantenemos separadas, porque cada tradición merece ser escuchada en su propia lengua.</p>
+      <div class="dir">Breve plano mítico: un dragón dormido sobre una montaña de oro, en una cueva. No se mueve. No puede gastar nada.</div>
+      <p class="vo">Los mitos del norte lo dijeron con una imagen: Fafnir, que se convirtió en dragón para guardar un tesoro que nunca pudo usar. El que retiene acaba prisionero de lo que retiene.</p>
+      <div class="sup">Histórico · Saga de los Volsungos</div>
+    </div>
+
+    <div class="blk"><h3>Bloque 7 · La transformación</h3><span class="tc">26:30 – 30:30</span></div>
+    <div class="script">
+      <div class="dir">INT. CASA DE ELENA · NOCHE. Elena, con fiebre, en el sofá. El teléfono vibra: el cliente. Ella intenta levantarse y no puede. Coge el teléfono. Duda largo rato.</div>
+      <div class="dlg"><span class="who">Elena</span><span class="line"><i>(al teléfono, voz ronca)</i> Marco. Te mando las claves. Todas.</span></div>
+      <div class="dlg"><span class="who">Marco</span><span class="line"><i>(off)</i> ¿Estás bien?</span></div>
+      <div class="dlg"><span class="who">Elena</span><span class="line">No. Por eso.</span></div>
+      <div class="dir">Elena fotografía las páginas de la libreta. Envía. Deja caer el teléfono sobre el pecho. Cierra los ojos.</div>
+      <div class="dir">INT. OFICINA · TRES DÍAS DESPUÉS · MAÑANA. Elena entra. El equipo trabaja. Sobre su mesa, una nota de Marco: «Entregado. El cliente quiere otro proyecto. Descansa».</div>
+      <div class="dir">Elena se sienta. Saca la foto de la tienda cerrada del cajón. La mira mucho tiempo. La pone en un marco, sobre la mesa, a la vista.</div>
+      <p class="vo">Elena no perdió nada al soltar. Descubrió que lo que retenía no era control. Era la tienda de su padre, cerrándose una y otra vez dentro de ella.</p>
+      <div class="sup">Psicología · compulsión a la repetición (Freud, 1914) · sombra (Jung)</div>
+      <div class="dir">ANIMACIÓN 6. La figura ocre en la nave. Desde la brasa de su raíz, el fuego se apaga despacio. Las ramas pierden color, se vuelven gris ceniza. Una columna de luz dorada sube desde el suelo por el centro de la figura. A su alrededor se encienden cinco flores de luz con sus nombres: Generosidad · Gratitud · Confianza · Justicia · Administración.</div>
+      <p class="vo">Ninguna tradición propone destruir el deseo de seguridad. Proponen algo más difícil: cambiar dónde ponemos la confianza.</p>
+      <p class="vo">El judaísmo no llama caridad a lo que se da. Lo llama <em>tsedaká</em>, de <em>tsedek</em>: justicia. Dar no es un favor; es devolver al mundo su equilibrio. Y Maimónides enseñó que el grado más alto no es dar mucho, sino ayudar al otro a no necesitar.</p>
+      <div class="sup">Tradición judía · Maimónides, Matnot Aniyim 10:7</div>
+      <p class="vo">El budismo pone la generosidad, <em>dāna</em>, como la primera de las perfecciones. El islam hace del <em>zakāt</em> un pilar, y el Corán dice: «Quien se libra de la avaricia de su propia alma, ése es el que prospera».</p>
+      <div class="sup">Tradición budista · Tradición islámica · Corán 59:9</div>
+      <p class="vo">Aristóteles buscó el término medio: ni el que retiene ni el que derrocha, sino el liberal, el que sabe dar a quien corresponde, cuando corresponde y en la medida justa.</p>
+      <div class="sup">Filosofía · Ética a Nicómaco IV, 1</div>
+      <div class="dir">Laboratorio alquímico: un crisol de plomo gris se funde, se vuelve líquido, y en el fondo aparece un brillo dorado.</div>
+      <p class="vo">Los alquimistas hablaban de transformar el plomo de Saturno en oro. Pero advertían: «Nuestro oro no es el oro vulgar». El oro que buscaban era una cualidad del alma. Para llegar a él había que disolver primero lo endurecido. Lo llamaban <em>solutio</em>.</p>
+      <div class="sup">Histórico · Rosarium philosophorum, 1550 · lectura simbólica</div>
+      <div class="dir">Visualización sobria: dos cerebros de luz. En uno, una moneda gastada en sí mismo; en otro, la misma moneda entregada a alguien. El segundo se ilumina más.</div>
+      <p class="vo">La psicología contemporánea ha encontrado algo parecido. En experimentos, las personas que gastan dinero en otros reportan más felicidad que quienes lo gastan en sí mismas. Y quienes anotan cada semana aquello que agradecen se sienten mejor que quienes no lo hacen.</p>
+      <div class="sup">Psicología · Dunn, Aknin y Norton, 2008 · Emmons y McCullough, 2003</div>
+      <div class="dir">La columna dorada llena la nave. La figura ocre ya es apenas una silueta transparente.</div>
+      <p class="vo">La gratitud es el antídoto más silencioso. Quien agradece lo que tiene deja de estar en el túnel de lo que le falta. Por eso los sabios de Israel preguntaban: «¿Quién es rico?». Y respondían: «El que se alegra con su porción».</p>
+      <div class="sup">Tradición judía · Pirké Avot 4:1</div>
+    </div>
+
+    <div class="blk"><h3>Cierre · La moneda que viaja</h3><span class="tc">30:30 – 32:00</span></div>
+    <div class="script">
+      <div class="dir">Mesa de madera, luz de ventana. Unas manos (no vemos el rostro) envuelven una moneda en un papel escrito. La guardan en un bolsillo.</div>
+      <p class="vo">Te proponemos un ejercicio. No es magia ni promete nada sobrenatural. Es un acto simbólico: una forma de decirle a tu propia mente lo que has decidido.</p>
+      <div class="dir">Secuencia de siete días en planos breves: la moneda en el bolsillo, en la mesilla, en la mano. Cada noche, la mano escribe tres líneas en una libreta.</div>
+      <p class="vo">Elige una moneda que te cueste un poco soltar, pero que no comprometa lo que necesitas. Envuélvela en un papel donde hayas escrito aquello que temes perder. Llévala contigo siete días. Cada noche, escribe tres cosas que ya tienes y agradeces.</p>
+      <div class="dir">Las manos depositan la moneda, sin papel, en una caja de donaciones. Después entierran el papel en una maceta y colocan encima una semilla.</div>
+      <p class="vo">El séptimo día, entrégala de forma anónima. Y entierra el papel con una semilla. Lo que temías perder se convierte en algo que crece.</p>
+      <div class="dir">INT. SUPERMERCADO · DÍA (retorno a la apertura). Doña Pilar empuja su carrito hacia la salida. Iván le sostiene la puerta. Salen a la luz.</div>
+      <p class="vo">Ninguna potestad gobierna a quien la ve. Y ver es el primer acto de libertad.</p>
+      <div class="dir">Fundido a negro.</div>
+      <div class="sup">Si las deudas, la ansiedad por el dinero o la acumulación de objetos están afectando tu vida, busca apoyo profesional. El acaparamiento persistente es un trastorno reconocido y tratable.</div>
+      <div class="dir">Avance del episodio 2. Luz azul de pantalla en un rostro. Humo. Un pez en la orilla de un río.</div>
+      <p class="vo">Próximo episodio: Asmodeo. El deseo de satisfacción.</p>
+      <div class="sup">GRATITUDINE</div>
+    </div>
+
+    <h3>Notas de producción del episodio</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Elemento</th><th>Indicación</th></tr></thead>
+      <tbody>
+        <tr><td>Paleta</td><td>Ocre, plomo y negro durante los bloques 1–6; el dorado sólo entra con fuerza en el bloque 7. La luz es un recurso narrativo: no se gasta antes de tiempo.</td></tr>
+        <tr><td>Música</td><td>Drone grave en re; el pitido del escáner de caja se convierte en motivo rítmico de la avaricia y desaparece en el bloque 7, sustituido por una voz humana sin palabras.</td></tr>
+        <tr><td>Dramatizadas</td><td>Cámara en mano, 35 mm, luz natural. Las animaciones, en cambio, con cámara lenta y estable. El contraste separa lo vivido de lo simbólico.</td></tr>
+        <tr><td>Sobreimpresiones</td><td>Etiqueta de estatus siempre en la misma esquina, tipografía monoespaciada, 3–4 segundos. Nunca sobre rostros.</td></tr>
+        <tr><td>Asesoría</td><td>Revisión de la pronunciación hebrea, aramea, árabe, sánscrita y pali por especialistas. Revisión de los bloques 1 y 6 por un rabino o académico de estudios judíos; del bloque 7 por un psicólogo clínico.</td></tr>
+        <tr><td>Imágenes de archivo</td><td>Doré (dominio público). Manuscritos: solicitar licencias a las bibliotecas correspondientes. Supermercados de 2020: archivo de agencia con licencia o recreación.</td></tr>
+        <tr><td>Verificación</td><td>Antes del montaje final, cotejar cada cita en pantalla con la edición indicada en Fuentes.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<!-- ================= PARTE VIII ================= -->
+<section class="part" id="p8">
+  <div class="wrap">
+    <div class="part-head"><div class="part-num">VIII</div><div><div class="eyebrow">Parte VIII · Conclusión</div><h2>Recuperar la soberanía interior</h2></div></div>
+    <div class="read">
+      <p>¿Qué sucede cuando el ser humano deja de actuar desde sus impulsos inconscientes y empieza a ejercer su voluntad con conciencia? Todas las tradiciones estudiadas responden con imágenes distintas que apuntan en la misma dirección:</p>
+      <ul>
+        <li><strong>Cábala:</strong> las chispas atrapadas en las cáscaras se liberan; el impulso se vuelve servicio («con tus dos impulsos»).</li>
+        <li><strong>Hermetismo:</strong> en el <em>Poimandres</em>, el alma asciende devolviendo a cada esfera su energía desordenada, hasta quedar libre.</li>
+        <li><strong>Platón:</strong> el auriga conduce a los dos caballos sin matar a ninguno (<em>Fedro</em> 246a–254e).</li>
+        <li><strong>Budismo:</strong> el Buda toca la tierra y Māra se disuelve; ver con claridad es ya liberarse.</li>
+        <li><strong>Islam sufí:</strong> el alma pasa de la que incita al mal, a la que se reprocha, a la que está en paz (Corán 12:53; 75:2; 89:27).</li>
+        <li><strong>Psicología:</strong> integrar la sombra en lugar de proyectarla; la energía ligada al síntoma queda disponible para la vida.</li>
+      </ul>
+      <p>La soberanía interior no es ausencia de deseo. Es <strong>la capacidad de ver el deseo, nombrarlo y decidir qué hacer con él</strong>. Se apoya en cinco cosas: libertad interior, dominio propio, discernimiento, responsabilidad y transformación.</p>
+    </div>
+    <div class="script">
+      <div class="dir">Episodio 4, cierre. El Árbol de la Vida en piedra, en una nave en penumbra. La luz entra por Kéter.</div>
+      <p class="vo">Hemos recorrido tres territorios. El de quien teme no tener suficiente. El de quien busca llenarse con lo que no llena. El de quien necesita controlar lo que otros creen.</p>
+      <div class="dir">Las tres figuras veladas aparecen, una en cada pilar.</div>
+      <p class="vo">Hemos visto que no son monstruos lejanos. Están hechas de cosas muy humanas: miedo, soledad, impotencia. Y se alimentan de lo que les damos: atención, repetición, silencio.</p>
+      <div class="dir">Las raíces de las figuras se apagan. Las ramas pierden color. Desde abajo sube una luz dorada por el pilar central.</div>
+      <p class="vo">Los sabios de Israel dijeron que el rico es el que se alegra con su porción, y el fuerte, el que gobierna su impulso. No dijeron el que no tiene impulsos. Dijeron el que los gobierna.</p>
+      <div class="dir">Donde estaban las figuras se abren tres flores de luz: generosidad, templanza, verdad.</div>
+      <p class="vo">Ninguna potestad gobierna a quien la ve. Ver es el primer acto de soberanía. Elegir es el segundo. Y agradecer, cada día, lo que ya se tiene, es la forma más silenciosa de libertad.</p>
+      <div class="dir">Fundido a negro. Texto: «Gratitudine». Información de ayuda profesional en pantalla.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EJERCICIOS ================= -->
+<section class="part" id="ejercicios">
+  <div class="wrap">
+    <div class="part-head"><div class="part-num">✦</div><div><div class="eyebrow">Ejercicios de introspección y prácticas simbólicas</div><h2>Para trabajar después de cada episodio</h2></div></div>
+    <p class="read">Ejercicios simbólicos seguros, de inspiración psicomágica y contemplativa. No prometen efectos sobrenaturales. Si un ejercicio despierta angustia intensa, detente y busca acompañamiento.</p>
+
+    <div class="ex">
+      <div class="excard" style="--pc:var(--av)">
+        <h4>Avaricia · «La moneda que viaja»</h4>
+        <ol>
+          <li>Elige una moneda o un billete de una cantidad que te cueste un poco soltar, pero que no comprometa tus necesidades.</li>
+          <li>En un papel, escribe aquello que temes perder. Envuelve la moneda con él.</li>
+          <li>Llévala contigo siete días. Cada noche, anota tres cosas que ya tienes y agradeces.</li>
+          <li>El séptimo día, entrega la moneda de forma anónima a alguien o a una causa justa.</li>
+          <li>Entierra el papel en una maceta y siembra en ella una semilla. Lo que temías perder se convierte en algo que crece.</li>
+        </ol>
+        <p class="small muted">Tradiciones de referencia: <em>tsedaká</em>, <em>dāna</em>, <em>ṣadaqa</em>; psicomagia. Seguro.</p>
+      </div>
+      <div class="excard" style="--pc:var(--lu)">
+        <h4>Lujuria · «La carta al deseo y la semilla»</h4>
+        <ol>
+          <li>Escribe una carta a tu deseo, de tú a tú, sin juzgarlo. Pregúntale qué busca realmente: ¿descanso, compañía, reconocimiento, consuelo?</li>
+          <li>Durante siete días, retira un estímulo concreto que lo dispara (una aplicación, un horario, un tipo de contenido).</li>
+          <li>Cada vez que aparezca la urgencia, respira diez veces y obsérvala subir y bajar como una ola.</li>
+          <li>Luego haz un acto creativo breve con esa energía: dibujar, bailar, cocinar, escribir.</li>
+          <li>El último día, regala una flor a alguien a quien quieres sin deseo de nada a cambio, o a ti mismo. Kāmadeva no muere: cambia de cuerpo.</li>
+        </ol>
+        <p class="small muted">Referencias: <em>Banquete</em>, Tikún de Yesod, «surfear el impulso». Seguro. No sustituye terapia ante compulsión.</p>
+      </div>
+      <div class="excard" style="--pc:var(--ma)">
+        <h4>Manipulación · «Los hilos de la palabra»</h4>
+        <ol>
+          <li>Toma varios hilos. Por cada manipulación que hayas usado (una mentira útil, una culpa provocada, un silencio para castigar), anuda un hilo y nómbrala en voz alta.</li>
+          <li>Por cada manipulación que hayas sufrido, escribe una frase que empiece por «Sé lo que vi» o «Mi percepción es válida».</li>
+          <li>Desanuda los hilos uno a uno. Por cada uno, piensa en una forma directa de pedir lo que querías.</li>
+          <li>En la semana siguiente, di una verdad pendiente a alguien, con respeto y en primera persona.</li>
+          <li>Trenza los hilos en una pulsera: la palabra que ya no ata, sino que une.</li>
+        </ol>
+        <p class="small muted">Referencias: <em>emet</em>, discernimiento ignaciano, <em>separatio</em>. Si sufres abuso, prioriza tu seguridad y no confrontes sin apoyo.</p>
+      </div>
+    </div>
+
+    <h3>Preguntas de introspección</h3>
+    <div class="ex">
+      <div class="excard" style="--pc:var(--av)"><h4>Avaricia</h4><ul>
+        <li>¿Qué guardo «por si acaso» que nunca uso?</li>
+        <li>¿Qué información o conocimiento no comparto para no perder mi lugar?</li>
+        <li>¿Cuándo sentí por primera vez que no había suficiente?</li>
+        <li>¿A quién envidio, y qué me dice esa envidia de lo que deseo?</li>
+        <li>¿En qué confío realmente cuando tengo miedo?</li>
+        <li>Si mañana lo perdiera todo, ¿qué seguiría siendo mío?</li>
+      </ul></div>
+      <div class="excard" style="--pc:var(--lu)"><h4>Lujuria</h4><ul>
+        <li>¿En qué momentos del día aparece el impulso? ¿Qué siento justo antes?</li>
+        <li>¿Qué busco en la mirada de los demás?</li>
+        <li>¿Trato a alguien como un medio para sentirme bien?</li>
+        <li>¿Cuándo el placer me dejó más vacío que antes?</li>
+        <li>¿Qué haría con esa energía si la dirigiera hacia lo que amo?</li>
+        <li>¿Qué límite me debo a mí mismo?</li>
+      </ul></div>
+      <div class="excard" style="--pc:var(--ma)"><h4>Manipulación</h4><ul>
+        <li>¿Dónde obtengo lo que quiero sin pedirlo directamente?</li>
+        <li>¿Uso la culpa, el miedo o el silencio para mover a otros?</li>
+        <li>¿Con quién dudo de mi propia percepción?</li>
+        <li>¿Hay alguien o algo que exija secreto en mi vida?</li>
+        <li>¿Qué verdad llevo tiempo sin decir?</li>
+        <li>¿Respeto la libertad de otro aunque decida algo que no me conviene?</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FUENTES ================= -->
+<section class="part" id="fuentes">
+  <div class="wrap">
+    <div class="part-head"><div class="part-num">✦</div><div><div class="eyebrow">Bibliografía y fuentes</div><h2>Fuentes primarias y secundarias</h2></div></div>
+    <div class="bib">
+      <div>
+        <h4>Fuentes primarias · tradición judía</h4>
+        <ul>
+          <li>Biblia hebrea: Génesis 3; Números 11; Deuteronomio 32:8; Daniel 10; Job 1–2; Salmos; Proverbios 6; Eclesiastés 5; Miqueas 7:20.</li>
+          <li>Mishná: Pirké Avot 2:12, 4:1, 4:21, 5:10; Berajot 9:5; Sanedrín 7:11.</li>
+          <li>Talmud de Babilonia: Shabat 55a, 61a–b, 104a; Sucá 45a, 52a; Guitín 68a–b; Kidushín 30b; Sanedrín 65b, 67b; Julín 94a.</li>
+          <li><i>Bereshit Rabá</i> 9:7; <i>Pirké de Rabí Eliezer</i> 13.</li>
+          <li><i>Séfer Yetsirá</i>, trad. y coment. A. Kaplan, Weiser, 1990.</li>
+          <li><i>Séfer haBahir</i>, trad. A. Kaplan, Weiser, 1979.</li>
+          <li><i>Zohar</i>, Pritzker Edition, trad. D. C. Matt, Stanford UP, 2004–2017.</li>
+          <li>Maimónides, <i>Mishné Torá</i> (Yesodé haTorá; Matnot Aniyim; Avodá Zará); <i>Guía de perplejos</i>.</li>
+          <li>Bahya ibn Paquda, <i>Los deberes de los corazones</i>.</li>
+          <li>Jaim Vital, <i>Ets Jaim</i>; <i>Shaaré Kedushá</i>.</li>
+          <li>Shneur Zalman de Liadí, <i>Tania</i> (1796).</li>
+          <li>M. M. Lefin, <i>Jeshbón haNéfesh</i> (1812); M. J. Luzzatto, <i>Mesilat Yesharim</i> (1740); <i>Orjot Tsadikim</i>.</li>
+          <li>Najman de Breslov, <i>Likuté Moharán</i>; <i>Tikún haKlalí</i>.</li>
+          <li>Y. Ashlag, <i>Introducción al libro del Zohar</i>; <i>Matán Torá</i>.</li>
+        </ul>
+        <h4>Fuentes primarias · otras tradiciones</h4>
+        <ul>
+          <li><i>1 Enoc</i>; <i>Testamento de Salomón</i>, en J. H. Charlesworth (ed.), <i>Old Testament Pseudepigrapha</i>, 1983.</li>
+          <li>Rollos del Mar Muerto: <i>Regla de la Comunidad</i> (1QS).</li>
+          <li>Tobías; Nuevo Testamento: Mt 6; Lc 16; Jn 8:44; Ef 6:12; Col 1:16; 1 Tim 6:10.</li>
+          <li>Evagrio Póntico, <i>Tratado práctico</i>; Prudencio, <i>Psicomaquia</i>; Gregorio Magno, <i>Moralia in Iob</i> XXXI; Pseudo-Dionisio, <i>De la jerarquía celeste</i>.</li>
+          <li>Tomás de Aquino, <i>Suma Teológica</i> II-II q.118, q.153–154.</li>
+          <li>Dante, <i>Divina Comedia</i>; Juan de la Cruz, <i>Noche oscura</i>; Ignacio de Loyola, <i>Ejercicios espirituales</i>.</li>
+          <li>Corán (suras 12, 59, 75, 89, 102, 104, 114); al-Ghazali, <i>Ihyā' 'ulūm al-dīn</i>, libros 23, 24 y 27.</li>
+          <li>Bhagavad Gītā 3 y 16; Kālidāsa, <i>Kumārasambhava</i>.</li>
+          <li>Canon pali: Majjhima Nikāya 7; Saṃyutta Nikāya 4; Aṅguttara Nikāya 5.254.</li>
+          <li>Avesta: Gathas (Yasna 30); <i>Bundahishn</i>.</li>
+          <li>Platón, <i>Banquete</i>, <i>Fedro</i>; Aristóteles, <i>Ética a Nicómaco</i>; Hesíodo, <i>Teogonía</i>.</li>
+        </ul>
+        <h4>Hermetismo, ocultismo y grimorios</h4>
+        <ul>
+          <li>B. Copenhaver, <i>Hermetica</i>, Cambridge UP, 1992 (Poimandres I, 25).</li>
+          <li><i>Tabla Esmeralda</i>; <i>Rosarium philosophorum</i> (1550).</li>
+          <li>M. Ficino, <i>De vita libri tres</i> (1489). Pico della Mirandola, <i>Conclusiones</i> (1486). J. Reuchlin, <i>De arte cabalistica</i> (1517). H. C. Agrippa, <i>De occulta philosophia</i> (1533). A. Kircher, <i>Oedipus Aegyptiacus</i> (1652–54).</li>
+          <li>P. Binsfeld, <i>Tractatus de confessionibus maleficorum</i> (1589). J. Weyer, <i>Pseudomonarchia daemonum</i> (1577). <i>Lemegeton</i>, ed. J. Peterson, 2001. J. Collin de Plancy, <i>Dictionnaire infernal</i> (1818).</li>
+          <li><i>El libro de la magia sagrada de Abramelín</i>, trad. S. L. MacGregor Mathers, 1898.</li>
+          <li>É. Lévi, <i>Dogme et rituel de la haute magie</i> (1854–56); <i>Le Grand Arcane</i> (1898).</li>
+          <li>S. L. MacGregor Mathers, <i>The Kabbalah Unveiled</i> (1887). A. Crowley, <i>Liber 777</i> (1909). I. Regardie, <i>The Golden Dawn</i> (1937–40). D. Fortune, <i>La Cábala mística</i> (1935); <i>Autodefensa psíquica</i> (1930). K. Grant, <i>Nightside of Eden</i> (1977).</li>
+          <li>A. Besant y C. W. Leadbeater, <i>Thought-Forms</i> (1901).</li>
+          <li>[V. Tomberg], <i>Meditaciones sobre los 22 arcanos mayores del Tarot</i> (1980), arcano XV.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Estudios académicos · Cábala y magia judía</h4>
+        <ul>
+          <li>G. Scholem, <i>Las grandes tendencias de la mística judía</i> (1941); <i>La Cábala y su simbolismo</i> (1960); <i>Kabbalah</i> (1974); «Sitra Ahra», en <i>On the Mystical Shape of the Godhead</i> (1991).</li>
+          <li>M. Idel, <i>Kabbalah: New Perspectives</i>, Yale UP, 1988.</li>
+          <li>I. Tishby, <i>The Wisdom of the Zohar</i>, Littman, 1989.</li>
+          <li>L. Fine, <i>Physician of the Soul, Healer of the Cosmos</i>, Stanford UP, 2003.</li>
+          <li>J. Trachtenberg, <i>Jewish Magic and Superstition</i> (1939).</li>
+          <li>G. Bohak, <i>Ancient Jewish Magic</i>, Cambridge UP, 2008.</li>
+          <li>Y. Harari, <i>Jewish Magic before the Rise of Kabbalah</i>, Wayne State UP, 2017.</li>
+          <li>M. Margalioth (ed.), <i>Sepher ha-Razim</i> (1966).</li>
+          <li>A. Kaplan, <i>Meditation and Kabbalah</i> (1982).</li>
+          <li>J. Dan, <i>Kabbalah: A Very Short Introduction</i>, Oxford UP, 2006.</li>
+        </ul>
+        <h4>Estudios académicos · esoterismo y demonología</h4>
+        <ul>
+          <li>A. Faivre, <i>Access to Western Esotericism</i>, SUNY, 1994.</li>
+          <li>W. J. Hanegraaff, <i>Esotericism and the Academy</i>, Cambridge UP, 2012.</li>
+          <li>N. Goodrick-Clarke, <i>The Western Esoteric Traditions</i>, Oxford UP, 2008.</li>
+          <li>O. Davies, <i>Grimoires: A History of Magic Books</i>, Oxford UP, 2009.</li>
+          <li>J. B. Russell, <i>The Devil</i> (1977), <i>Satan</i> (1981), <i>Lucifer</i> (1984).</li>
+          <li>E. Pagels, <i>The Origin of Satan</i> (1995).</li>
+          <li>S. Clark, <i>Thinking with Demons</i>, Oxford UP, 1997.</li>
+          <li>M. Bloomfield, <i>The Seven Deadly Sins</i> (1952).</li>
+          <li>E. Durkheim, <i>Las formas elementales de la vida religiosa</i> (1912).</li>
+        </ul>
+        <h4>Psicología profunda y psicomagia</h4>
+        <ul>
+          <li>C. G. Jung, <i>Obra completa</i>: vol. 8, 9/1 (arquetipos; «trickster», 1954), 9/2 (<i>Aion</i>, 1951), 12 (<i>Psicología y alquimia</i>), 13 («El espíritu Mercurius»), 14 (<i>Mysterium coniunctionis</i>), 16 (<i>La psicología de la transferencia</i>).</li>
+          <li>E. Edinger, <i>Anatomía de la psique</i> (1985).</li>
+          <li>S. Freud, «Recordar, repetir y reelaborar» (1914); <i>Más allá del principio del placer</i> (1920). A. Freud, <i>El yo y los mecanismos de defensa</i> (1936).</li>
+          <li>A. Jodorowsky, <i>Psicomagia</i> (1995); <i>La danza de la realidad</i> (2001); <i>Manual de psicomagia</i> (2009).</li>
+        </ul>
+        <h4>Neurociencia y psicología social</h4>
+        <ul>
+          <li>Kahneman y Tversky (1979), <i>Econometrica</i> 47. Mullainathan y Shafir, <i>Scarcity</i> (2013). Brickman y Campbell (1971). T. Kasser, <i>The High Price of Materialism</i> (2002).</li>
+          <li>Berridge y Robinson (1998), <i>Brain Research Reviews</i> 28. Schultz, Dayan y Montague (1997), <i>Science</i> 275. D. Barrett, <i>Supernormal Stimuli</i> (2010). OMS, CIE-11, 6C72.</li>
+          <li>Hasher, Goldstein y Toppino (1977). Milgram (1963). Asch (1951). Levine (2014), <i>J. Lang. Soc. Psych.</i> Dutton y Painter (1981). R. J. Lifton, <i>Thought Reform and the Psychology of Totalism</i> (1961). E. Stark, <i>Coercive Control</i> (2007). S. Forward, <i>Chantaje emocional</i> (1997). P. Sweet (2019), <i>American Sociological Review</i> 84. S. Karpman (1968).</li>
+          <li>Hatfield, Cacioppo y Rapson, <i>Emotional Contagion</i> (1994).</li>
+          <li>Dunn, Aknin y Norton (2008), <i>Science</i> 319. Emmons y McCullough (2003). Gollwitzer (1999). Wood y Neal (2007). Lally et al. (2010). Bowen, Chawla y Marlatt, <i>Mindfulness-Based Relapse Prevention</i> (2010).</li>
+          <li>Norton y Gino (2014), <i>J. Exp. Psych.: General</i>. Hobson et al. (2018), <i>Personality and Social Psychology Review</i>.</li>
+        </ul>
+        <div class="note"><b>Nota de verificación</b>Las referencias de esta biblia se basan en ediciones de referencia conocidas. Antes de grabar, el equipo de investigación debe verificar página y edición de cada cita en pantalla, especialmente las listas herméticas (777, Golden Dawn), que tienen variantes.</div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap read">
+    <p class="eyebrow">Gratitudine</p>
+    <p>Las Potestades Invisibles · biblia de producción e investigación. No enseña a temer a las potestades: enseña a estudiar sus símbolos, comprender sus mecanismos y desarrollar discernimiento para no quedar sometidos a ellos.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+const RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const DPR = Math.min(window.devicePixelRatio||1, 2);
+const HEB = 'אבגדהוזחטיכלמנסעפצקרשת';
+function fit(cv, aspect){
+  const w = cv.clientWidth || cv.parentNode.clientWidth;
+  const a = typeof aspect==='function'?aspect(w):aspect;
+  const h = Math.round(w*a);
+  cv.style.height = h+'px';
+  cv.width = Math.round(w*DPR); cv.height = Math.round(h*DPR);
+  const ctx = cv.getContext('2d'); ctx.setTransform(DPR,0,0,DPR,0,0);
+  return {ctx,w,h};
+}
+function visible(el){const r=el.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight;}
+
+/* ===== HERO ===== */
+(function(){
+  const cv=document.getElementById('heroCv'); let S, stars=[], t=0;
+  function size(){const r=cv.parentNode.getBoundingClientRect();cv.width=r.width*DPR;cv.height=r.height*DPR;S={ctx:cv.getContext('2d'),w:r.width,h:r.height};S.ctx.setTransform(DPR,0,0,DPR,0,0);
+    stars=[];for(let i=0;i<Math.min(260,S.w*S.h/3500);i++)stars.push({x:Math.random()*S.w,y:Math.random()*S.h,r:Math.random()*1.3+.2,v:Math.random()*.25+.05,p:Math.random()*6});}
+  function draw(){const {ctx,w,h}=S;ctx.clearRect(0,0,w,h);
+    const g=ctx.createRadialGradient(w*.78,h*.45,0,w*.78,h*.45,Math.max(w,h)*.6);g.addColorStop(0,'rgba(201,162,74,.13)');g.addColorStop(1,'rgba(12,11,9,0)');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+    for(const s of stars){const a=.25+.35*Math.sin(t*.02+s.p);ctx.fillStyle='rgba(236,202,118,'+a.toFixed(3)+')';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,7);ctx.fill();if(!RM){s.y-=s.v;if(s.y<-2){s.y=h+2;s.x=Math.random()*w;}}}
+    const cx=w*.78,cy=h*.45,R=Math.min(w,h)*.36;ctx.save();ctx.translate(cx,cy);ctx.rotate(t*.0008);
+    ctx.strokeStyle='rgba(201,162,74,.25)';ctx.lineWidth=1;ctx.beginPath();ctx.arc(0,0,R,0,7);ctx.stroke();ctx.beginPath();ctx.arc(0,0,R*.82,0,7);ctx.stroke();
+    ctx.font=(R*.09)+'px "Frank Ruhl Libre", serif';ctx.fillStyle='rgba(236,202,118,.45)';ctx.textAlign='center';ctx.textBaseline='middle';
+    for(let i=0;i<22;i++){const a=i/22*Math.PI*2;ctx.save();ctx.rotate(a);ctx.fillText(HEB[i],0,-R*.91);ctx.restore();}
+    ctx.strokeStyle='rgba(201,162,74,.16)';ctx.beginPath();for(let i=0;i<7;i++){const a=i/7*Math.PI*2*3;const x=Math.sin(a)*R*.8,y=-Math.cos(a)*R*.8;i?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.closePath();ctx.stroke();
+    ctx.restore();t++;}
+  function loop(){if(visible(cv))draw();requestAnimationFrame(loop);}
+  size();addEventListener('resize',size);draw();if(!RM)requestAnimationFrame(loop);
+  if(document.fonts)document.fonts.ready.then(draw);
+})();
+
+/* ===== EGREGOR ===== */
+(function(){
+  const cv=document.getElementById('egCv'); let S;
+  const rep=document.getElementById('egRep'),emo=document.getElementById('egEmo'),att=document.getElementById('egAtt');
+  let people=[],parts=[],orbit=[],mass=0,withdrawn=false,t=0;
+  function size(){S=fit(cv,w=>w<600?1.05:.52);people=[];const n=Math.max(28,Math.min(70,Math.round(S.w/14)));
+    for(let i=0;i<n;i++){const x=S.w*(.04+.92*i/(n-1));people.push({x:x,y:S.h*.9+Math.sin(i*1.7)*S.h*.035,inf:0});}}
+  function reset(){parts=[];orbit=[];mass=0;for(const p of people)p.inf=0;withdrawn=false;att.setAttribute('aria-pressed','false');att.textContent='Retirar la atención';}
+  function step(){const {w,h}=S;const cx=w/2,cy=h*.36;const R=+rep.value/100,E=+emo.value/100;
+    if(!withdrawn){for(const p of people){const prob=.004+R*.03*(1+p.inf*2.5);if(Math.random()<prob)parts.push({x:p.x,y:p.y,vx:(Math.random()-.5)*.6,vy:-1-Math.random(),life:0,e:E});}}
+    for(let i=parts.length-1;i>=0;i--){const q=parts[i];const dx=cx-q.x,dy=cy-q.y,d=Math.hypot(dx,dy);q.vx+=dx/d*.06;q.vy+=dy/d*.06;q.vx*=.985;q.vy*=.985;q.x+=q.vx;q.y+=q.vy;q.life++;
+      if(d<12+Math.sqrt(mass)*1.3||q.life>420){parts.splice(i,1);mass+=.6+q.e*1.6;if(orbit.length<380)orbit.push({a:Math.random()*7,r:(14+Math.sqrt(mass)*1.4)*(0.6+Math.random()*.9),s:(Math.random()*.02+.006)*(Math.random()<.5?-1:1),e:q.e});}}
+    mass*= withdrawn? .985 : .9993; if(withdrawn&&orbit.length)orbit.splice(0,Math.ceil(orbit.length*.02));
+    const infl=Math.min(1,mass/900);for(const p of people){const d=Math.abs(p.x-cx)/(w/2);const target=withdrawn?0:infl*(1-d*.55);p.inf+=(target-p.inf)*.02;}
+    t++;}
+  function draw(){const {ctx,w,h}=S;const cx=w/2,cy=h*.36;ctx.clearRect(0,0,w,h);
+    const infl=Math.min(1,mass/900),r=10+Math.sqrt(mass)*1.3;
+    // field
+    const g=ctx.createRadialGradient(cx,cy,0,cx,cy,r*4.2);g.addColorStop(0,'rgba(236,202,118,'+(.28*infl+.05)+')');g.addColorStop(1,'rgba(20,18,14,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,r*4.2,0,7);ctx.fill();
+    // influence lines
+    for(const p of people){if(p.inf<.03)continue;ctx.strokeStyle='rgba(201,162,74,'+(p.inf*.35).toFixed(3)+')';ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(cx,cy+r*.6);ctx.quadraticCurveTo(cx+(p.x-cx)*.4,h*.7,p.x,p.y-6);ctx.stroke();}
+    // rising thoughts
+    for(const q of parts){ctx.fillStyle='rgba(232,224,204,'+(.35+q.e*.5).toFixed(2)+')';ctx.fillRect(q.x,q.y,1.6,1.6);}
+    // orbit
+    for(const o of orbit){o.a+=o.s;const x=cx+Math.cos(o.a)*o.r,y=cy+Math.sin(o.a)*o.r*.55;ctx.fillStyle='rgba(236,202,118,'+(.25+o.e*.55).toFixed(2)+')';ctx.fillRect(x,y,1.4,1.4);}
+    // nucleus geometry
+    ctx.save();ctx.translate(cx,cy);ctx.rotate(t*.004);ctx.strokeStyle='rgba(236,202,118,'+(.35+.5*infl)+')';ctx.lineWidth=1;
+    for(let k=0;k<2;k++){ctx.beginPath();for(let i=0;i<3;i++){const a=i/3*Math.PI*2+k*Math.PI;const x=Math.sin(a)*r,y=-Math.cos(a)*r;i?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.closePath();ctx.stroke();}
+    ctx.beginPath();ctx.arc(0,0,r*1.15,0,7);ctx.stroke();ctx.restore();
+    ctx.fillStyle='#0c0b09';ctx.beginPath();ctx.arc(cx,cy,r*.35,0,7);ctx.fill();
+    // people
+    for(const p of people){ctx.fillStyle='rgba('+Math.round(150+p.inf*86)+','+Math.round(140+p.inf*62)+','+Math.round(125-p.inf*7)+',.95)';ctx.beginPath();ctx.arc(p.x,p.y-7,2.4,0,7);ctx.fill();ctx.fillRect(p.x-1.6,p.y-4,3.2,7);}
+    // labels
+    const fs=Math.max(10,Math.min(12,w/70));ctx.font=fs+'px "IBM Plex Mono", monospace';ctx.fillStyle='rgba(201,162,74,.85)';ctx.textAlign='left';
+    ctx.fillText('ORIGEN · pensamientos y emociones individuales',12,h*.97);
+    ctx.textAlign='center';ctx.fillText('NÚCLEO',cx,cy-r*1.15-10);
+    if(w>560){ctx.textAlign='left';ctx.fillText('CAMPO DE INFLUENCIA',cx+r*2.2,cy-6);ctx.fillText('REPRODUCCIÓN · los influidos emiten más',cx+r*1.6,h*.68);}
+    ctx.textAlign='right';ctx.fillStyle='rgba(232,224,204,.6)';ctx.fillText('intensidad '+Math.round(infl*100)+'%',w-12,20);
+  }
+  function loop(){if(visible(cv)){step();draw();}requestAnimationFrame(loop);}
+  size();
+  att.addEventListener('click',()=>{withdrawn=!withdrawn;att.setAttribute('aria-pressed',String(withdrawn));att.textContent=withdrawn?'Devolver la atención':'Retirar la atención';});
+  document.getElementById('egReset').addEventListener('click',reset);
+  addEventListener('resize',()=>{size();});
+  // prewarm so the first frame shows a formed structure
+  for(let i=0;i<700;i++)step();
+  draw(); if(!RM)requestAnimationFrame(loop); else {rep.addEventListener('input',()=>{for(let i=0;i<200;i++)step();draw();});att.addEventListener('click',()=>{for(let i=0;i<300;i++)step();draw();});}
+})();
+
+/* ===== POTESTADES DATA ===== */
+const POT={
+  avaricia:{name:'AVARICIA',sub:'el deseo de poseer',col:[192,143,62],root:'Raíz · miedo a la escasez',
+    kids:[['Codicia','Insatisfacción'],['Materialismo','Vacío, deuda'],['Egoísmo','Vínculos fríos'],['Envidia','Resentimiento'],['Explotación','Injusticia'],['Tacañería','Aislamiento'],['Acaparamiento','Estancamiento'],['Apego','Duelo bloqueado'],['Miedo a perder','Ansiedad']],
+    virt:['Generosidad','Gratitud','Confianza','Justicia','Administración']},
+  lujuria:{name:'LUJURIA',sub:'el deseo de satisfacción',col:[176,80,106],root:'Raíz · vacío no reconocido',
+    kids:[['Obsesión','Pérdida de foco'],['Fantasía compulsiva','Desconexión'],['Seducción interesada','Vínculo instrumental'],['Cosificación','Sin intimidad'],['Infidelidad','Traición'],['Dependencia del placer','Tolerancia, vacío'],['Búsqueda de validación','Autoestima prestada'],['Falta de límites','Riesgo']],
+    virt:['Templanza','Conciencia','Amor','Integridad','Dominio propio']},
+  manipulacion:{name:'MANIPULACIÓN',sub:'el deseo de dominar la voluntad',col:[149,141,196],root:'Raíz · impotencia y miedo',
+    kids:[['Mentira','Desconfianza'],['Engaño','Decisiones robadas'],['Hipocresía','Doble vida'],['Gaslighting','Confusión'],['Chantaje emocional','Sumisión'],['Victimismo instrumental','Rescate agotador'],['Dominación','Miedo'],['Abuso de autoridad','Corrupción'],['Control','Aislamiento'],['Manipulación espiritual','Fe dañada']],
+    virt:['Verdad','Discernimiento','Sabiduría','Libertad','Integridad','Respeto']}
+};
+
+/* ===== STAGE ===== */
+const Stage=(function(){
+  const cv=document.getElementById('potCv'); let S, cur='avaricia', phase=0, prog=1, t=0, playing=false, playT=0, motes=[];
+  const caps=['Animación 2 · La potestad: figura arquetípica, sin rostro. Su raíz arde abajo.','Animación 3 · Los hijos: la figura se ramifica en conductas derivadas (clasificación pedagógica).','Animación 4 · Los frutos: cada rama produce consecuencias visibles en la vida.','Animación 6 · La transformación: la raíz pierde fuerza cuando se reconoce el patrón; surgen las virtudes.'];
+  function size(){S=fit(cv,w=>w<600?1.25:.6);motes=[];for(let i=0;i<90;i++)motes.push({x:Math.random()*S.w,y:Math.random()*S.h,v:Math.random()*.3+.05});}
+  function rgba(c,a){return 'rgba('+c[0]+','+c[1]+','+c[2]+','+Math.max(0,a).toFixed(3)+')';}
+  function ease(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;}
+  function layout(){const {w,h}=S;const P=POT[cur];const narrow=w<600;const fx=w/2,fy=h*(narrow?.27:.3),H=h*(narrow?.26:.34);
+    const n=P.kids.length;const kids=P.kids.map((k,i)=>{const u=n>1?i/(n-1):.5;const x=w*(.07+.86*u);const y=h*(narrow?.6:.63)+Math.sin(Math.PI*u)*h*.06+(narrow&&i%2?h*.07:0);return {x,y,n:k[0],f:k[1]};});
+    const virt=P.virt.map((v,i)=>{const m=P.virt.length;const a=Math.PI*(1.12+.76*(i/(m-1)));return {x:fx+Math.cos(a)*H*(narrow?1.35:1.25),y:fy+Math.sin(a)*H*.95+H*.1,n:v};});
+    return {fx,fy,H,kids,virt,narrow};}
+  function figure(ctx,L,c,alpha){const {fx,fy,H}=L;const top=fy-H*.55,bot=fy+H*.5;
+    // halo
+    ctx.save();ctx.translate(fx,fy-H*.24);ctx.rotate(t*.003);ctx.strokeStyle=rgba([236,202,118],.35*alpha);ctx.lineWidth=1;ctx.beginPath();ctx.arc(0,0,H*.34,0,7);ctx.stroke();
+    ctx.setLineDash([2,6]);ctx.beginPath();ctx.arc(0,0,H*.42,0,7);ctx.stroke();ctx.setLineDash([]);
+    for(let i=0;i<12;i++){ctx.rotate(Math.PI/6);ctx.beginPath();ctx.moveTo(0,-H*.34);ctx.lineTo(0,-H*.38);ctx.stroke();}ctx.restore();
+    // veil body
+    const g=ctx.createLinearGradient(0,top,0,bot);g.addColorStop(0,rgba(c,.55*alpha));g.addColorStop(.55,rgba(c,.22*alpha));g.addColorStop(1,rgba(c,0));
+    ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(fx,top);ctx.bezierCurveTo(fx+H*.2,top,fx+H*.22,fy-H*.1,fx+H*.3,fy+H*.02);ctx.bezierCurveTo(fx+H*.38,fy+H*.2,fx+H*.44,bot-H*.1,fx+H*.46,bot);ctx.lineTo(fx-H*.46,bot);ctx.bezierCurveTo(fx-H*.44,bot-H*.1,fx-H*.38,fy+H*.2,fx-H*.3,fy+H*.02);ctx.bezierCurveTo(fx-H*.22,fy-H*.1,fx-H*.2,top,fx,top);ctx.fill();
+    // strands
+    ctx.lineWidth=.6;for(let i=-6;i<=6;i++){ctx.strokeStyle=rgba([236,202,118],(.12+.04*(6-Math.abs(i)))*alpha);ctx.beginPath();const sx=fx+i*H*.022;ctx.moveTo(sx,top+H*.12+Math.abs(i)*H*.012);ctx.bezierCurveTo(sx+i*H*.03,fy,sx+i*H*.05+Math.sin(t*.01+i)*3,fy+H*.3,fx+i*H*.07,bot);ctx.stroke();}
+    // face void
+    ctx.fillStyle=rgba([8,7,6],.95*Math.min(1,alpha+.2));ctx.beginPath();ctx.ellipse(fx,fy-H*.24,H*.085,H*.12,0,0,7);ctx.fill();
+    ctx.strokeStyle=rgba(c,.6*alpha);ctx.beginPath();ctx.ellipse(fx,fy-H*.24,H*.085,H*.12,0,0,7);ctx.stroke();}
+  function draw(){if(!S)return;const {ctx,w,h}=S;const P=POT[cur];const c=P.col;const L=layout();ctx.clearRect(0,0,w,h);
+    const p=ease(Math.min(1,prog));
+    const trans=phase===3?p:0; const figA=1-trans*.8;
+    // ambient
+    const bg=ctx.createRadialGradient(L.fx,L.fy,0,L.fx,L.fy,Math.max(w,h)*.7);bg.addColorStop(0,rgba(c,.12*figA));bg.addColorStop(1,'rgba(20,18,14,0)');ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+    for(const m of motes){ctx.fillStyle=rgba(trans>.3?[236,202,118]:c,.35);ctx.fillRect(m.x,m.y,1.2,1.2);if(!RM){m.y-=m.v;if(m.y<0){m.y=h;m.x=Math.random()*w;}}}
+    // root
+    const ry=h*.965;const emb=(1-trans)*(.6+.4*Math.sin(t*.05));
+    const rg=ctx.createRadialGradient(L.fx,ry,0,L.fx,ry,h*.12);rg.addColorStop(0,rgba(c,.7*emb));rg.addColorStop(1,rgba(c,0));ctx.fillStyle=rg;ctx.beginPath();ctx.arc(L.fx,ry,h*.12,0,7);ctx.fill();
+    ctx.strokeStyle=rgba(c,.5*(1-trans)+.05);ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(L.fx,ry);ctx.bezierCurveTo(L.fx-10,h*.85,L.fx+10,L.fy+L.H*.7,L.fx,L.fy+L.H*.5);ctx.stroke();
+    const fs=Math.max(9.5,Math.min(13,w/80));
+    ctx.font=fs+'px "IBM Plex Mono", monospace';ctx.textAlign='center';ctx.fillStyle=rgba([232,224,204],.75*(1-trans)+.2);ctx.fillText(P.root.toUpperCase(),L.fx,h*.93-(L.narrow?0:4));
+    // golden column in transformation
+    if(trans>0){const gg=ctx.createLinearGradient(0,h,0,0);gg.addColorStop(0,rgba([236,202,118],.0));gg.addColorStop(.3,rgba([236,202,118],.22*trans));gg.addColorStop(1,rgba([236,202,118],.0));ctx.fillStyle=gg;ctx.fillRect(L.fx-18-30*trans,0,36+60*trans,h*trans+h*(1-trans)*.0);}
+    // figure
+    figure(ctx,L,c,figA);
+    ctx.font='500 '+(fs*1.9)+'px Cormorant, Georgia, serif';ctx.fillStyle=rgba([232,224,204],.92*figA+.08);ctx.fillText(P.name,L.fx,L.fy-L.H*.62-(L.narrow?6:14));
+    ctx.font='italic '+(fs*1.25)+'px Cormorant, Georgia, serif';ctx.fillStyle=rgba(c,.9*figA+.1);ctx.fillText(P.sub,L.fx,L.fy-L.H*.62+fs*.9-(L.narrow?6:14));
+    // branches
+    const bp=phase===0?0:(phase===1?p:1);
+    if(bp>0){const ox=L.fx,oy=L.fy+L.H*.45;for(const k of L.kids){const cx1=ox+(k.x-ox)*.25,cy1=oy+(k.y-oy)*.9;
+      ctx.strokeStyle=trans?rgba([140,130,115],.25+.25*(1-trans)):rgba(c,.6);ctx.lineWidth=1;ctx.beginPath();
+      const N=24;for(let j=0;j<=N*bp;j++){const s=j/N;const x=(1-s)*(1-s)*ox+2*(1-s)*s*cx1+s*s*k.x;const y=(1-s)*(1-s)*oy+2*(1-s)*s*cy1+s*s*k.y;j?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.stroke();
+      if(bp>.95){ctx.fillStyle=trans?rgba([140,130,115],.6):rgba(c,1);ctx.beginPath();ctx.arc(k.x,k.y,3.2,0,7);ctx.fill();
+        ctx.font=fs+'px Alegreya, Georgia, serif';ctx.fillStyle=rgba([232,224,204],.95-trans*.55);wrapText(ctx,k.n,k.x,k.y-9,L.narrow?62:96,fs*1.1,true);}}}
+    // fruits
+    const fp=phase>=2?(phase===2?p:1):0;
+    if(fp>0){for(const k of L.kids){const fy2=k.y+h*(L.narrow?.1:.13);ctx.strokeStyle=rgba(c,.35*fp*(1-trans*.7));ctx.setLineDash([2,3]);ctx.beginPath();ctx.moveTo(k.x,k.y+4);ctx.lineTo(k.x,fy2-6);ctx.stroke();ctx.setLineDash([]);
+      ctx.fillStyle=rgba(c,.7*fp*(1-trans*.7));ctx.beginPath();ctx.arc(k.x,fy2,4.2*fp,0,7);ctx.fill();
+      ctx.font='italic '+(fs*.95)+'px Alegreya, Georgia, serif';ctx.fillStyle=rgba([179,170,150],fp*(1-trans*.6));wrapText(ctx,k.f,k.x,fy2+fs*1.4,L.narrow?62:96,fs*1.05,false);}}
+    // virtues
+    if(trans>0){for(let i=0;i<L.virt.length;i++){const v=L.virt[i];const a=Math.max(0,Math.min(1,trans*1.6-i*.12));
+      const vg=ctx.createRadialGradient(v.x,v.y,0,v.x,v.y,22);vg.addColorStop(0,rgba([236,202,118],.55*a));vg.addColorStop(1,rgba([236,202,118],0));ctx.fillStyle=vg;ctx.beginPath();ctx.arc(v.x,v.y,22,0,7);ctx.fill();
+      ctx.fillStyle=rgba([236,202,118],a);ctx.beginPath();ctx.arc(v.x,v.y,3.5,0,7);ctx.fill();
+      ctx.font='500 '+(fs*1.15)+'px Cormorant, Georgia, serif';ctx.fillStyle=rgba([236,202,118],a);ctx.fillText(v.n,v.x,v.y-10);}}
+  }
+  function wrapText(ctx,txt,x,y,maxW,lh,up){const words=txt.split(' ');const lines=[];let line='';for(const wd of words){const test=line?line+' '+wd:wd;if(ctx.measureText(test).width>maxW&&line){lines.push(line);line=wd;}else line=test;}lines.push(line);
+    const y0=up?y-(lines.length-1)*lh:y;lines.forEach((l,i)=>ctx.fillText(l,x,y0+i*lh));}
+  function setPhase(n){phase=n;prog=RM?1:0;document.querySelectorAll('#potStage [data-ph]').forEach(b=>b.classList.toggle('on',+b.dataset.ph===n));document.getElementById('potCap').textContent=caps[n];if(RM)draw();}
+  function setPot(k){cur=k;const stage=document.getElementById('potStage');stage.style.setProperty('--pc',k==='avaricia'?'var(--av)':k==='lujuria'?'var(--lu)':'var(--ma)');prog=RM?1:0;if(RM)draw();}
+  function loop(){if(visible(cv)){if(prog<1)prog+=.012;if(playing){playT++;if(playT>260){playT=0;if(phase<3)setPhase(phase+1);else{playing=false;document.getElementById('potPlay').textContent='▶ Reproducir secuencia';}}}draw();t++;}requestAnimationFrame(loop);}
+  size();addEventListener('resize',()=>{size();draw();});
+  document.querySelectorAll('#potStage [data-ph]').forEach(b=>b.addEventListener('click',()=>{playing=false;document.getElementById('potPlay').textContent='▶ Reproducir secuencia';setPhase(+b.dataset.ph);}));
+  document.getElementById('potPlay').addEventListener('click',e=>{playing=!playing;e.currentTarget.textContent=playing?'❚❚ Pausa':'▶ Reproducir secuencia';if(playing){playT=0;setPhase(0);}});
+  phase=2;prog=1;document.querySelectorAll('#potStage [data-ph]').forEach(b=>b.classList.toggle('on',+b.dataset.ph===2));document.getElementById('potCap').textContent=caps[2];
+  draw();if(!RM)requestAnimationFrame(loop);if(document.fonts)document.fonts.ready.then(draw);
+  return {setPot};
+})();
+
+/* Tabs */
+document.querySelectorAll('.ptab').forEach(tab=>tab.addEventListener('click',()=>{
+  document.querySelectorAll('.ptab').forEach(t=>{const on=t===tab;t.setAttribute('aria-selected',String(on));document.getElementById(t.getAttribute('aria-controls')).hidden=!on;});
+  Stage.setPot(tab.dataset.p);
+}));
+
+/* ===== TREE OF LIFE ===== */
+(function(){
+  const S=[
+   {id:'keter',he:'כתר',tr:'Kéter',m:'Corona',x:200,y:46,
+    jud:'Voluntad primordial (<em>ratsón</em>), anterior a toda forma. Nombre divino: Ehyé, «Seré» (Éxodo 3:14).',herm:'Primum mobile · Arcángel Metatrón',qli:'Thaumiel, «los gemelos de Dios»: dos cabezas en pugna · Satán y Moloch (777)',ped:'La soberanía misma. Ninguna potestad la alcanza; las tres falsifican la voluntad.',pot:[]},
+   {id:'jojma',he:'חכמה',tr:'Jojmá',m:'Sabiduría',x:320,y:116,
+    jud:'Destello de intuición antes de las palabras; padre superior. Nombre divino: Yah.',herm:'Zodiaco, esfera de las estrellas fijas · Ratsiel',qli:'Ghagiel, «los obstaculizadores» · Belcebú (777)',ped:'El discernimiento como visión: ver el patrón antes de que actúe.',pot:[]},
+   {id:'bina',he:'בינה',tr:'Biná',m:'Entendimiento',x:80,y:116,
+    jud:'Estructura y desarrollo del destello; madre superior. El Zohar le asocia la <em>teshuvá</em>, el retorno. Nombre: YHVH vocalizado como Elohim.',herm:'Saturno · Tsafkiel',qli:'Satariel, «los ocultadores» · Lucifugo (777)',ped:'Manipulación: siembra confusión donde debería haber comprensión. También aquí comienza la transformación.',pot:['manipulacion']},
+   {id:'daat',he:'דעת',tr:'Daat',m:'Conocimiento',x:200,y:186,dash:true,
+    jud:'No siempre cuenta como sefirá: en Luria aparece cuando Kéter se omite. Une Jojmá y Biná.',herm:'En la Aurora Dorada, el «Abismo». Crowley y Grant le dan un papel central.',qli:'Grant sitúa aquí a Choronzon (s. XX).',ped:'La conciencia que une mente y corazón.',pot:[]},
+   {id:'jesed',he:'חסד',tr:'Jésed',m:'Misericordia, amor',x:320,y:262,
+    jud:'Dar sin medida; Abraham. Nombre divino: El («el Jésed de El es todo el día», Salmo 52:3).',herm:'Júpiter · Tsadkiel',qli:'Gha\'agsheklah, «los perturbadores» · Astaroth (777)',ped:'Avaricia: el flujo de Jésed se bloquea. Virtud: generosidad.',pot:['avaricia']},
+   {id:'guevura',he:'גבורה',tr:'Guevurá',m:'Rigor, fuerza',x:80,y:262,
+    jud:'Límite, juicio, contención; Isaac. Nombre: Elohim. Según el Zohar, el exceso del juicio separado del amor da origen a la <em>sitra ajra</em>.',herm:'Marte · Kamael',qli:'Golachab, «los incendiarios» · Asmodeo (777). Las tablas herméticas no siguen la lista de pecados.',ped:'Avaricia: retención excesiva. Manipulación: control. Lujuria: Guevurá débil, el deseo sin límite.',pot:['avaricia','manipulacion','lujuria']},
+   {id:'tiferet',he:'תפארת',tr:'Tiféret',m:'Belleza, armonía',x:200,y:332,
+    jud:'Integra Jésed y Guevurá; Jacob. La verdad: «darás verdad a Jacob» (Miqueas 7:20). Nombre: YHVH.',herm:'Sol · Rafael (o Miguel, según la lista)',qli:'Thagirion, «los litigantes» · Belfegor (777)',ped:'Manipulación: falsifica la verdad. Lujuria: el amor se separa del deseo. Aquí está la conciencia que elige.',pot:['manipulacion','lujuria']},
+   {id:'netzaj',he:'נצח',tr:'Nétsaj',m:'Victoria, perseverancia',x:320,y:446,
+    jud:'Constancia e impulso; Moisés. Nombre: YHVH Tsevaot.',herm:'Venus · Haniel',qli:'A\'arab Zaraq, «los cuervos de la dispersión» · Baal (777)',ped:'Lujuria: el deseo se dispersa en estímulos.',pot:['lujuria']},
+   {id:'hod',he:'הוד',tr:'Hod',m:'Esplendor, reconocimiento',x:80,y:446,
+    jud:'Aarón. Nombre: Elohim Tsevaot. En la lectura jasídica, <em>hodaá</em>: reconocimiento y gratitud.',herm:'Mercurio · Miguel (o Rafael). Mente, lenguaje, comunicación.',qli:'Samael, «el falso acusador» · Adramelec (777)',ped:'Manipulación: la palabra se vuelve arma. Avaricia: se apaga la gratitud.',pot:['manipulacion','avaricia']},
+   {id:'yesod',he:'יסוד',tr:'Yesod',m:'Fundamento',x:200,y:520,
+    jud:'Canal que transmite todo a Maljut; José el Justo; el pacto (<em>brit</em>) y la sexualidad. Nombres: Shaddai, El Jai.',herm:'Luna · Gabriel',qli:'Gamaliel, «los obscenos» · Lilit (777)',ped:'Lujuria: su núcleo. Aquí se graban las imágenes y patrones que se repiten.',pot:['lujuria']},
+   {id:'maljut',he:'מלכות',tr:'Maljut',m:'Reino',x:200,y:610,
+    jud:'La presencia divina en el mundo (Shejiná); David. «Maljut es la boca» (Tikuné Zohar). Nombre: Adonai.',herm:'Tierra y los cuatro elementos · Sandalfón',qli:'Lilit o Nahemoth · Nahemá (777; las listas varían)',ped:'Las tres potestades se vuelven conducta visible: dinero, cuerpos, palabras.',pot:['avaricia','lujuria','manipulacion']}
+  ];
+  const by={};S.forEach(s=>by[s.id]=s);
+  const P=[['keter','jojma'],['keter','bina'],['keter','tiferet'],['jojma','bina'],['jojma','tiferet'],['jojma','jesed'],['bina','tiferet'],['bina','guevura'],['jesed','guevura'],['jesed','tiferet'],['guevura','tiferet'],['jesed','netzaj'],['guevura','hod'],['tiferet','netzaj'],['tiferet','yesod'],['tiferet','hod'],['netzaj','hod'],['netzaj','yesod'],['netzaj','maljut'],['hod','yesod'],['hod','maljut'],['yesod','maljut']];
+  const COL={avaricia:'#c08f3e',lujuria:'#b0506a',manipulacion:'#958dc4'};
+  const svg=document.getElementById('treeSvg');const info=document.getElementById('sInfo');let layer='jud',sel='tiferet';
+  const NS='http://www.w3.org/2000/svg';const R=27;
+  function el(n,a){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);return e;}
+  function short(s){if(layer==='herm')return s.herm.split(' · ')[0];if(layer==='qli')return s.qli.split(',')[0].split(' · ')[0];return s.m;}
+  function render(){svg.innerHTML='';
+    // pillars
+    [[80,'Rigor'],[200,'Equilibrio'],[320,'Misericordia']].forEach(([x,l])=>{svg.appendChild(el('line',{x1:x,y1:20,x2:x,y2:648,stroke:'rgba(201,162,74,.07)','stroke-width':30}));});
+    for(const [a,b] of P){const A=by[a],B=by[b];svg.appendChild(el('line',{x1:A.x,y1:A.y,x2:B.x,y2:B.y,stroke:layer==='qli'?'rgba(149,141,196,.28)':'rgba(201,162,74,.32)','stroke-width':1.3}));}
+    for(const s of S){const g=el('g',{class:'node',tabindex:0,role:'button','aria-label':s.tr+', '+s.m});
+      const hot=s.id===sel;
+      g.appendChild(el('circle',{cx:s.x,cy:s.y,r:R,fill:layer==='qli'?'#16131c':'#14120e',stroke:hot?'#ecca76':(layer==='qli'?'#7d74a8':'#c9a24a'),'stroke-width':hot?2.4:1.2,'stroke-dasharray':s.dash?'3 4':'none',class:'ring'}));
+      if(layer==='ped'&&s.pot.length){s.pot.forEach((p,i)=>{const n=s.pot.length;const a0=-Math.PI/2+i*2*Math.PI/n,a1=a0+2*Math.PI/n-.15;const r=R+5;
+        const d='M'+(s.x+Math.cos(a0)*r)+' '+(s.y+Math.sin(a0)*r)+' A'+r+' '+r+' 0 '+((a1-a0)>Math.PI?1:0)+' 1 '+(s.x+Math.cos(a1)*r)+' '+(s.y+Math.sin(a1)*r);
+        g.appendChild(el('path',{d:d,fill:'none',stroke:COL[p],'stroke-width':4,'stroke-linecap':'round'}));});}
+      const t1=el('text',{x:s.x,y:s.y+2,'text-anchor':'middle','font-family':'"Frank Ruhl Libre", serif','font-size':16,fill:'#ecca76'});t1.textContent=s.he;g.appendChild(t1);
+      const t2=el('text',{x:s.x,y:s.y+15,'text-anchor':'middle','font-family':'"IBM Plex Mono", monospace','font-size':7,fill:'#b3aa96','letter-spacing':'.5'});t2.textContent=s.tr.toUpperCase();g.appendChild(t2);
+      const side=s.x<200?-1:(s.x>200?1:1);const lx=s.x===200?s.x+R+6:s.x+side*(R+6);
+      const t3=el('text',{x:lx,y:s.y+R+12,'text-anchor':s.x===200?'start':(side<0?'start':'end'),'font-family':'Alegreya, Georgia, serif','font-size':10.5,'font-style':'italic',fill:'#e8e0cc'});
+      if(s.x===200){t3.setAttribute('x',s.x+R+5);t3.setAttribute('y',s.y+4);t3.setAttribute('text-anchor','start');}else{t3.setAttribute('x',s.x);t3.setAttribute('y',s.y+R+14);t3.setAttribute('text-anchor','middle');}
+      t3.textContent=layer==='ped'?(s.pot.length?s.pot.map(p=>p==='manipulacion'?'manip.':p).join(' · '):''):short(s);g.appendChild(t3);
+      g.addEventListener('click',()=>{sel=s.id;render();show();});
+      g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();sel=s.id;render();show();svg.querySelector('[aria-label^="'+s.tr+'"]').focus();}});
+      svg.appendChild(g);}
+    const leg=el('text',{x:200,y:656,'text-anchor':'middle','font-family':'"IBM Plex Mono", monospace','font-size':8,fill:'#857d6e'});
+    leg.textContent=layer==='jud'?'Capa: tradición judía':layer==='herm'?'Capa: Qabalah hermética (Aurora Dorada, 777)':layer==='qli'?'Capa: qliphoth herméticas (Mathers, 777, Grant)':'Capa: lectura pedagógica de este documental';svg.appendChild(leg);}
+  function show(){const s=by[sel];
+    info.innerHTML='<span class="heb">'+s.he+'</span><h3>'+s.tr+' · '+s.m+'</h3><dl>'+
+     '<div><dt><span class="t trad">Tradición judía</span></dt><dd>'+s.jud+'</dd></div>'+
+     '<div><dt><span class="t herm">Hermético</span></dt><dd>'+s.herm+'</dd></div>'+
+     '<div><dt><span class="t herm">Qliphah hermética</span></dt><dd>'+s.qli+'</dd></div>'+
+     '<div><dt><span class="t ped">Lectura pedagógica</span></dt><dd>'+s.ped+'</dd></div></dl>';}
+  document.querySelectorAll('#treeLayers [data-l]').forEach(b=>b.addEventListener('click',()=>{layer=b.dataset.l;document.querySelectorAll('#treeLayers [data-l]').forEach(x=>x.classList.toggle('on',x===b));render();}));
+  render();show();
+})();
+
+/* ===== STORYBOARD ===== */
+(function(){
+  const EP=[
+   {t:'Episodio 0 · El campo invisible',d:'28 min · Partes I y II',s:[
+     ['00:00','Prólogo','Haz de luz, polvo dorado, manuscrito; letras hebreas flotan','Partículas 3D, letras como mallas de piedra','Hay fuerzas que no vemos y que, sin embargo, deciden por nosotros.','geo'],
+     ['04:30','Las jerarquías','Nave de catedral; nueve anillos de luz descienden','Coros de Pseudo-Dionisio; transición a los diez grados de Maimónides','Cada tradición ordenó lo invisible según su propia teología.','rings'],
+     ['10:00','Seis palabras','Seis columnas de piedra con una palabra grabada cada una','Entidad, demonio, espíritu, arquetipo, egregor, forma de pensamiento','No son sinónimos. Confundirlos es el primer error.','cols'],
+     ['15:00','Los Vigilantes','Ilustración del Libro de Enoc animada en grabado','Origen etimológico del egregor','Egregor significa «los que velan».','watch'],
+     ['19:00','Animación 1','Ciudad de noche; hilos de luz que suben y forman un núcleo','El egregor nace, crece, se reproduce y se disuelve','Miles de pensamientos semejantes. Una sola dirección.','egregor'],
+     ['25:00','Psicología social','Laboratorio en blanco y negro (Asch), estadio lleno (Durkheim)','Contagio emocional y verdad ilusoria','Lo que se repite parece verdad. Lo que se siente juntos, pesa más.','crowd']]},
+   {t:'Episodio 1 · Mammón: el deseo de poseer',d:'32 min · Avaricia',s:[
+     ['00:00','Apertura','Monedas cayendo en cámara lenta sobre piedra negra','Sonido metálico que se vuelve latido','¿En qué confías cuando tienes miedo?','coins'],
+     ['03:00','Mammón','Pergamino arameo; la palabra māmōnā se ilumina','Etimología; Mateo 6:24; Binsfeld','Mammón no siempre fue un demonio. Al principio, sólo significaba riqueza.','scroll'],
+     ['08:00','Animación 2','Figura velada ocre, mirando hacia abajo','La potestad: sin rostro, con la raíz ardiendo','Su deseo central: estar a salvo mediante la posesión.','figure'],
+     ['12:00','Animación 3–4','La figura se ramifica en nueve conductas; frutos debajo','Hijos y frutos; genealogía de Gregorio Magno','La tradición ya sabía que el fraude es hijo de la codicia.','tree'],
+     ['18:00','Dramatizada','«La contraseña» y «El estante vacío»','Cámara en mano, luz natural','',' drama'],
+     ['24:00','El Árbol','Jésed bloqueado, Guevurá en exceso','Animación 5, capa pedagógica','Lo que debía circular se detiene.','sefira'],
+     ['28:00','Animación 6','La raíz se apaga; surgen generosidad y gratitud','Transformación; tsedaká, dāna, zakāt','El rico es el que se alegra con su porción.','bloom']]},
+   {t:'Episodio 2 · Asmodeo: el deseo de satisfacción',d:'32 min · Lujuria',s:[
+     ['00:00','Apertura','Luz azul de pantalla en un rostro, de noche','Sonido de notificaciones que se vuelven coro','Hay un hambre que no se sacia comiendo.','screen'],
+     ['04:00','Tobías y Rafael','Grabado animado: el pez, el humo, el demonio que huye','Asmodeo en Tobías y en el Talmud','En el relato más antiguo, el demonio no es vencido por la fuerza, sino por un remedio.','smoke'],
+     ['09:00','Animación 2','Figura velada carmesí, vuelta hacia el espectador','La potestad: el deseo que gobierna','La sexualidad no es el problema. El problema es quién gobierna a quién.','figure'],
+     ['14:00','Querer y gustar','Visualización del circuito dopaminérgico como río dorado','Berridge; recompensa intermitente','El querer crece. El gustar, no.','brain'],
+     ['19:00','Animación 3–4','Ocho ramas; frutos','Obsesión, cosificación, validación…','',' tree'],
+     ['24:00','Yesod y José','Árbol; José ante la mujer de Potifar, en la Biblia y en el Corán','Animación 5; tradición judía e islámica','José el Justo: el fundamento que no se derrama.','sefira'],
+     ['28:00','Kāmadeva','El dios del deseo arde y renace sin cuerpo','Transformación; escala del amor de Diotima','El deseo no muere. Cambia de cuerpo.','bloom']]},
+   {t:'Episodio 3 · La lengua doble: el deseo de dominar la voluntad',d:'32 min · Manipulación',s:[
+     ['00:00','Apertura','Hilos que salen de las manos hacia figuras humanas','Marionetas sobre fondo negro','Quien controla lo que crees, controla lo que haces.','threads'],
+     ['04:00','Druj y Aša','Fuego zoroástrico; la palabra «Druj» en avéstico','La mentira como principio cósmico','Hace tres mil años, alguien llamó a la mentira por su nombre.','fire'],
+     ['09:00','Gerión','Ilustración dantesca: rostro justo, cuerpo de serpiente','El rostro del fraude','El fraude tiene la cara de un hombre honesto.','figure'],
+     ['14:00','Emet y shéker','Letras hebreas en piedra: אמת firme, שקר en una sola pata','Shabat 104a','La verdad se apoya en dos pies. La mentira, en uno.','letters'],
+     ['19:00','Dramatizada','«La cena», «El maestro», «La oficina»','Gaslighting, manipulación espiritual, culpa','',' drama'],
+     ['25:00','Animación 3–4','Diez ramas en tres grupos','La palabra, el afecto, el poder','',' tree'],
+     ['28:00','Animación 6','Los hilos se sueltan; surgen verdad y discernimiento','Ignacio de Loyola; separatio','Sé lo que vi.','bloom']]},
+   {t:'Episodio 4 · El árbol y la soberanía',d:'35 min · Partes V y VIII',s:[
+     ['00:00','Las dos Cábalas','Manuscrito hebreo frente a grabado de Kircher','Cábala judía y hermética','Usan los mismos nombres. No dicen lo mismo.','scroll'],
+     ['07:00','Las chispas','Vasijas de luz que se rompen; chispas atrapadas en cáscaras','Tsimtsum, shevirá, kelipot, tikún','Toda cáscara guarda una chispa.','sparks'],
+     ['14:00','Cábala Maasit','Cuencos de conjuro, amuletos de la Guenizá en vitrina','Lo documentado y sus límites','Lo que se sabe, y lo que no.','bowl'],
+     ['21:00','Los 72 nombres','Éxodo 14 en tres columnas que se entrelazan','Shem haMeforash','El mar que se abre.','letters'],
+     ['27:00','El ascenso','El alma atraviesa siete esferas y devuelve en cada una su peso','Poimandres','Libre de lo que no era suyo.','rings'],
+     ['31:00','Soberanía','Árbol de piedra; luz por el pilar central; tres flores','Conclusión','Ninguna potestad gobierna a quien la ve.','bloom']]}
+  ];
+  const root=document.getElementById('boards');
+  EP.forEach((ep,ei)=>{const sec=document.createElement('div');sec.className='ep';
+    sec.innerHTML='<div class="ep-head"><h3>'+ep.t+'</h3><span class="dur">'+ep.d+'</span></div><div class="board"></div>';
+    const b=sec.querySelector('.board');
+    ep.s.forEach((s,si)=>{const f=document.createElement('div');f.className='frame';
+      f.innerHTML='<div class="shot"><canvas aria-hidden="true"></canvas><span class="tc">'+s[0]+'</span></div><div class="body"><div class="ttl">'+s[1]+'</div><div class="row"><b>Imagen</b>'+s[2]+'</div><div class="row"><b>Contenido</b>'+s[3]+'</div>'+(s[4]?'<div class="vo">«'+s[4]+'»</div>':'')+'</div>';
+      b.appendChild(f);thumb(f.querySelector('canvas'),s[5].trim(),ei,si);});
+    root.appendChild(sec);});
+  function thumb(cv,k,ei,si){requestAnimationFrame(()=>{const w=cv.clientWidth||260,h=cv.clientHeight||146;cv.width=w*DPR;cv.height=h*DPR;const c=cv.getContext('2d');c.setTransform(DPR,0,0,DPR,0,0);
+    const cols=[[201,162,74],[192,143,62],[176,80,106],[149,141,196],[201,162,74]];const C=cols[ei];const col=a=>'rgba('+C[0]+','+C[1]+','+C[2]+','+a+')';const gold=a=>'rgba(236,202,118,'+a+')';
+    let seed=ei*31+si*7+1;const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280;};
+    const cx=w/2,cy=h/2;c.lineWidth=1;
+    for(let i=0;i<40;i++){c.fillStyle=gold(.25*rnd());c.fillRect(rnd()*w,rnd()*h,1,1);}
+    if(k==='geo'||k==='rings'){for(let i=1;i<=(k==='rings'?7:3);i++){c.strokeStyle=gold(.5-i*.05);c.beginPath();c.arc(cx,cy,i*h*.06+8,0,7);c.stroke();}c.fillStyle=gold(.9);c.font='18px "Frank Ruhl Libre",serif';c.textAlign='center';c.fillText('א',cx,cy+6);}
+    else if(k==='cols'){for(let i=0;i<6;i++){const x=w*(.12+i*.152);c.fillStyle=gold(.1);c.fillRect(x-8,h*.2,16,h*.65);c.strokeStyle=gold(.4);c.strokeRect(x-8,h*.2,16,h*.65);}}
+    else if(k==='egregor'||k==='crowd'||k==='watch'){for(let i=0;i<24;i++){const x=w*(.06+i*.038);c.fillStyle='rgba(232,224,204,.6)';c.fillRect(x,h*.82,2,6);c.strokeStyle=gold(.12);c.beginPath();c.moveTo(x+1,h*.8);c.quadraticCurveTo(x,h*.5,cx,h*.35);c.stroke();}const g=c.createRadialGradient(cx,h*.35,0,cx,h*.35,30);g.addColorStop(0,gold(.6));g.addColorStop(1,gold(0));c.fillStyle=g;c.beginPath();c.arc(cx,h*.35,30,0,7);c.fill();}
+    else if(k==='figure'){const g=c.createLinearGradient(0,h*.15,0,h*.95);g.addColorStop(0,col(.6));g.addColorStop(1,col(0));c.fillStyle=g;c.beginPath();c.moveTo(cx,h*.15);c.bezierCurveTo(cx+18,h*.15,cx+20,h*.4,cx+26,h*.45);c.lineTo(cx+40,h*.95);c.lineTo(cx-40,h*.95);c.lineTo(cx-26,h*.45);c.bezierCurveTo(cx-20,h*.4,cx-18,h*.15,cx,h*.15);c.fill();c.fillStyle='#080706';c.beginPath();c.ellipse(cx,h*.3,7,10,0,0,7);c.fill();c.strokeStyle=gold(.4);c.beginPath();c.arc(cx,h*.3,22,0,7);c.stroke();}
+    else if(k==='tree'){c.strokeStyle=col(.7);for(let i=0;i<9;i++){const x=w*(.1+i*.1);c.beginPath();c.moveTo(cx,h*.3);c.quadraticCurveTo(cx+(x-cx)*.3,h*.6,x,h*.7);c.stroke();c.fillStyle=col(.9);c.beginPath();c.arc(x,h*.7,2.5,0,7);c.fill();c.fillStyle=col(.4);c.beginPath();c.arc(x,h*.86,2,0,7);c.fill();}c.fillStyle=col(.6);c.beginPath();c.arc(cx,h*.25,8,0,7);c.fill();}
+    else if(k==='sefira'){const pts=[[.5,.1],[.65,.22],[.35,.22],[.65,.45],[.35,.45],[.5,.55],[.65,.72],[.35,.72],[.5,.8],[.5,.93]];c.strokeStyle=gold(.25);pts.forEach(p=>pts.forEach(q=>{if(Math.hypot(p[0]-q[0],p[1]-q[1])<.26){c.beginPath();c.moveTo(p[0]*w,p[1]*h);c.lineTo(q[0]*w,q[1]*h);c.stroke();}}));pts.forEach((p,i)=>{c.fillStyle=i===(ei===1?3:ei===2?8:5)?col(1):gold(.4);c.beginPath();c.arc(p[0]*w,p[1]*h,4,0,7);c.fill();});}
+    else if(k==='bloom'||k==='sparks'){const g=c.createLinearGradient(0,h,0,0);g.addColorStop(0,gold(0));g.addColorStop(.5,gold(.3));g.addColorStop(1,gold(0));c.fillStyle=g;c.fillRect(cx-14,0,28,h);for(let i=0;i<5;i++){const a=Math.PI*(1.1+.8*i/4);const x=cx+Math.cos(a)*50,y=h*.6+Math.sin(a)*40;const r=c.createRadialGradient(x,y,0,x,y,12);r.addColorStop(0,gold(.8));r.addColorStop(1,gold(0));c.fillStyle=r;c.beginPath();c.arc(x,y,12,0,7);c.fill();}}
+    else if(k==='letters'||k==='scroll'){c.fillStyle='rgba(138,100,64,.18)';c.fillRect(w*.15,h*.15,w*.7,h*.7);c.fillStyle=gold(.85);c.font='26px "Frank Ruhl Libre",serif';c.textAlign='center';c.fillText(ei===3?'אמת · שקר':(k==='scroll'?'ממונא':'והו ילי סיט'),cx,cy+8);}
+    else if(k==='coins'){for(let i=0;i<14;i++){c.strokeStyle=col(.7);c.beginPath();c.ellipse(rnd()*w,rnd()*h*.8+10,7,3,0,0,7);c.stroke();}}
+    else if(k==='screen'){const g=c.createRadialGradient(cx,cy,0,cx,cy,60);g.addColorStop(0,'rgba(120,150,210,.35)');g.addColorStop(1,'rgba(120,150,210,0)');c.fillStyle=g;c.fillRect(0,0,w,h);c.strokeStyle='rgba(160,180,230,.5)';c.strokeRect(cx-14,cy-24,28,48);}
+    else if(k==='threads'){c.strokeStyle=col(.7);for(let i=0;i<5;i++){const x=w*(.2+i*.15);c.beginPath();c.moveTo(cx,h*.08);c.lineTo(x,h*.55);c.stroke();c.fillStyle='rgba(232,224,204,.6)';c.beginPath();c.arc(x,h*.6,3,0,7);c.fill();c.fillRect(x-1.5,h*.63,3,12);}}
+    else if(k==='fire'||k==='smoke'){for(let i=0;i<30;i++){c.fillStyle=(k==='fire'?gold(.5*rnd()):'rgba(200,190,170,'+(.3*rnd())+')');c.beginPath();c.arc(cx+(rnd()-.5)*40,h*.85-rnd()*h*.6,rnd()*4+1,0,7);c.fill();}}
+    else if(k==='brain'){c.strokeStyle=gold(.6);c.beginPath();for(let x=0;x<w;x+=4){const y=cy+Math.sin(x*.05)*18*Math.sin(x*.01);x?c.lineTo(x,y):c.moveTo(x,y);}c.stroke();}
+    else if(k==='bowl'){c.strokeStyle=gold(.6);c.beginPath();c.ellipse(cx,cy,48,30,0,0,7);c.stroke();c.font='9px "Frank Ruhl Libre",serif';c.fillStyle=gold(.6);for(let i=0;i<22;i++){const a=i/22*7;c.fillText(HEB[i],cx+Math.cos(a)*34-3,cy+Math.sin(a)*20+3);}}
+    else if(k==='drama'){c.fillStyle='rgba(232,224,204,.08)';c.fillRect(0,0,w,h);c.fillStyle='rgba(232,224,204,.55)';[.35,.62].forEach(p=>{c.beginPath();c.arc(w*p,h*.42,9,0,7);c.fill();c.fillRect(w*p-10,h*.52,20,h*.36);});c.fillStyle=gold(.7);c.font='9px "IBM Plex Mono",monospace';c.textAlign='left';c.fillText('ESCENA DRAMATIZADA',8,h-8);}
+    else {c.strokeStyle=gold(.4);c.strokeRect(w*.2,h*.2,w*.6,h*.6);}
+  });}
+})();
+})();
+</script>
+
+</body></html>
